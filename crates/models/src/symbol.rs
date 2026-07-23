@@ -8,10 +8,15 @@ pub struct Symbol {
 impl Symbol {
     pub fn new(value: impl Into<String>) -> Result<Self, EngineError> {
         let value = value.into();
+        Self::validate(&value)?;
+        Ok(Self { value })
+    }
+
+    fn validate(value: &str) -> Result<(), EngineError> {
         if value.is_empty() {
             return Err(EngineError::InvalidSymbol);
         }
-        Ok(Self { value })
+        Ok(())
     }
 
     pub fn value(&self) -> &str {
