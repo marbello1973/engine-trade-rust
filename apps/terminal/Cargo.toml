@@ -1,0 +1,11 @@
+[package]
+name = "terminal"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+engine = { path = "../../crates/engine/" }
+config = { path = "../../crates/config/" }
+logger = { path = "../../crates/logger/" }
+storage = { path = "../../crates/storage/" }
+common = { path = "../../crates/common/" }
