@@ -1,10 +1,14 @@
 pub mod environment;
+pub mod order;
 pub mod order_side;
-pub mod symbol;
-pub mod quantity;
+pub mod order_status;
 pub mod price;
+pub mod quantity;
+pub mod symbol;
 
 pub use environment::Environment;
-pub use symbol::Symbol;
-pub use quantity::Quantity;         
+pub use order::Order;
+pub use order_status::OrderStatus;
 pub use price::Price;
+pub use quantity::Quantity;
+pub use symbol::Symbol;
