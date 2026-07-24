@@ -12,7 +12,7 @@ impl Price {
     }
 
     fn validate(value: f64) -> Result<(), EngineError> {
-         if value.is_nan() {
+        if value.is_nan() {
             return Err(EngineError::InvalidPrice);
         }
         if value.is_infinite() {
@@ -60,4 +60,4 @@ mod tests {
     fn rejects_nan_price() {
         assert!(Price::new(f64::NAN).is_err());
     }
-} 
+}

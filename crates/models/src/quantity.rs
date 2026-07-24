@@ -6,20 +6,20 @@ pub struct Quantity {
 }
 
 impl Quantity {
-    pub fn new(value: f64) -> Result<Self, EngineError>{
+    pub fn new(value: f64) -> Result<Self, EngineError> {
         Self::validate(value)?;
         Ok(Self { value })
     }
 
     fn validate(value: f64) -> Result<(), EngineError> {
-         if value.is_nan() {
-            return Err(EngineError::InvalidPrice);
+        if value.is_nan() {
+            return Err(EngineError::InvalidQuantity);
         }
         if value.is_infinite() {
-            return Err(EngineError::InvalidPrice);
+            return Err(EngineError::InvalidQuantity);
         }
         if value <= 0.0 {
-            return Err(EngineError::InvalidPrice);
+            return Err(EngineError::InvalidQuantity);
         }
         Ok(())
     }
@@ -34,12 +34,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn creates_valid_quantity(){
+    fn creates_valid_quantity() {
         assert!(Quantity::new(42.0).is_ok());
     }
 
     #[test]
-    fn rejects_zero_quantity(){
+    fn rejects_zero_quantity() {
         assert!(Quantity::new(0.0).is_err());
     }
 
@@ -58,6 +58,4 @@ mod tests {
     fn rejects_nan_price() {
         assert!(Quantity::new(f64::NAN).is_err());
     }
-
 }
-

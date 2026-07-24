@@ -3,7 +3,7 @@ pub enum EngineError {
     Unknown,
     InvalidSymbol,
     InvalidConfiguration,
-    InvalidQauntity,
+    InvalidQuantity,
     InvalidPrice,
     InvalidState,
     Network,
