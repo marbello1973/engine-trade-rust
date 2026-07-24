@@ -26,4 +26,14 @@ mod tests {
     fn creates_sell_side() {
         assert_eq!(OrderSide::Sell, OrderSide::Sell);
     }
+
+    #[test]
+    fn buy_opposite_is_sell() {
+        assert_eq!(OrderSide::Buy.opposite(), OrderSide::Sell);
+    }
+
+    #[test]
+    fn sell_opposite_is_buy(){
+        assert_eq!(OrderSide::Sell.opposite(), OrderSide::Buy);
+    }
 }
