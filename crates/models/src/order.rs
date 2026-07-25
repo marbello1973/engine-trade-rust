@@ -57,7 +57,7 @@ impl Order {
 
     pub fn cancel(&mut self) -> Result<(), EngineError> {
         match self.status {
-            OrderStatus::Created => {
+            OrderStatus::Created | OrderStatus::Submitted => {
                 self.status = OrderStatus::Cancelled;
                 Ok(())
             }
@@ -101,6 +101,19 @@ mod tests {
             Quantity::new(1.0).unwrap(),
             OrderSide::Buy,
         );
+        assert!(order.cancel().is_ok());
+        assert_eq!(order.status(), &OrderStatus::Cancelled);
+    }
+
+    #[test]
+    fn submitted_order_can_be_cancelled() {
+        let mut order = Order::new(
+            Symbol::new("BTCUSDT").unwrap(),
+            Price::new(10.0).unwrap(),
+            Quantity::new(1.0).unwrap(),
+            OrderSide::Buy,
+        );
+        assert!(order.submit().is_ok());
         assert!(order.cancel().is_ok());
         assert_eq!(order.status(), &OrderStatus::Cancelled);
     }
