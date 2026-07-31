@@ -5,3 +5,7 @@ edition = "2024"
 
 [dependencies]
 common = { path = "../../crates/common/" }
+
+[dependencies.uuid]
+version = "1.24.0"
+features = [ "v4"]

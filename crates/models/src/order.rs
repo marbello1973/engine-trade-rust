@@ -64,6 +64,16 @@ impl Order {
             _ => Err(EngineError::InvalidStateTransition),
         }
     }
+
+    pub fn fill(&mut self) -> Result<(), EngineError> {
+        match self.status {
+            OrderStatus::Submitted => {
+                self.status = OrderStatus::Filled;
+                Ok(())
+            }
+            _ => Err(EngineError::InvalidStateTransition),
+        }
+    }
 }
 
 #[cfg(test)]
@@ -119,98 +129,20 @@ mod tests {
     }
 
     #[test]
+    fn submitted_order_can_be_filled() {
+        let mut order = Order::new(
+            Symbol::new("BTCUSDT").unwrap(),
+            Price::new(10.0).unwrap(),
+            Quantity::new(1.0).unwrap(),
+            OrderSide::Buy,
+        );
+        order.submit().unwrap();
+        order.fill().unwrap();
+        assert_eq!(order.status(), &OrderStatus::Filled);
+    }
+
+    #[test]
     fn filled_order_cannot_be_submitted() {
         todo!()
     }
 }
-
-/*
-pub fn submit(&mut self) -> Result<(), EngineError> {
-    if self.status != OrderStatus::Created {
-        return Err(EngineError::InvalidStateTransition);
-    }
-    self.status = OrderStatus::Submitted;
-    Ok(())
-}
-
-pub fn cancel(&mut self) -> Result<(), EngineError> {
-    if self.status != OrderStatus::Submitted {
-        return Err(EngineError::InvalidStateTransition);
-    }
-    self.status = OrderStatus::Cancelled;
-    Ok(())
-}
-
-pub fn fill(&mut self) -> Result<(), EngineError> {
-    if self.status != OrderStatus::Submitted {
-        return Err(EngineError::InvalidStateTransition);
-    }
-    self.status = OrderStatus::Filled;
-    Ok(())
-}
-
-pub fn reject(&mut self) -> Result<(), EngineError> {
-    if self.status != OrderStatus::Submitted {
-        return Err(EngineError::InvalidStateTransition);
-    }
-    self.status = OrderStatus::Rejected;
-    Ok(())
-}
-
-
-Metodos adicionales
-pub fn cancel(&mut self) -> Result<(), EngineError> {
-    todo!()
-}
-
-pub fn fill(&mut self) -> Result<(), EngineError> {
-    todo!()
-}
-
-pub fn reject(&mut self) -> Result<(), EngineError> {
-    todo!()
-}
-
-Test
-#[test]
-fn created_order_can_be_submitted() {
-    let mut order = Order::new(
-        Symbol::new("BTCUSDT").unwrap(),
-        Price::new(10.0).unwrap(),
-        Quantity::new(1.0).unwrap(),
-        OrderSide::Buy,
-    );
-    order.submit();
-    assert_eq!(order.status(), &OrderStatus::Submitted);
-}
-
-#[test]
-fn filled_order_cannot_be_submitted() {
-    let mut order = Order::new(
-        Symbol::new("BTCUSDT").unwrap(),
-        Price::new(10.0).unwrap(),
-        Quantity::new(1.0).unwrap(),
-        OrderSide::Buy,
-    );
-    order.submit();
-    order.fill();
-    assert_eq!(order.status(), &OrderStatus::Filled);
-    order.submit();
-    assert_eq!(order.status(), &OrderStatus::Filled);
-}
-
-#[test]
-fn cancelled_order_cannot_be_filled() {
-    let mut order = Order::new(
-        Symbol::new("BTCUSDT").unwrap(),
-        Price::new(10.0).unwrap(),
-        Quantity::new(1.0).unwrap(),
-        OrderSide::Buy,
-    );
-    order.submit();
-    order.cancel();
-    order.fill();
-    assert_eq!(order.status(), &OrderStatus::Cancelled);
-}
-
-*/
