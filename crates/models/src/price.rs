@@ -1,63 +1,57 @@
 use common::error::EngineError;
+use rust_decimal::Decimal;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Price {
-    value: f64,
+    value: Decimal,
 }
 
 impl Price {
-    pub fn new(value: f64) -> Result<Self, EngineError> {
+    pub fn new(value: Decimal) -> Result<Self, EngineError> {
         Self::validate(value)?;
         Ok(Self { value })
     }
 
-    fn validate(value: f64) -> Result<(), EngineError> {
-        if value.is_nan() {
-            return Err(EngineError::InvalidPrice);
-        }
-        if value.is_infinite() {
-            return Err(EngineError::InvalidPrice);
-        }
-        if value <= 0.0 {
+    fn validate(value: Decimal) -> Result<(), EngineError> {
+        if value <= Decimal::ZERO {
             return Err(EngineError::InvalidPrice);
         }
         Ok(())
     }
 
-    pub fn value(&self) -> f64 {
+    pub fn value(&self) -> Decimal {
         self.value
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use std::f64;
-
     use super::*;
+    use rust_decimal_macros::dec;
 
     #[test]
     fn creates_valid_price() {
-        assert!(Price::new(1.0).is_ok());
+        assert!(Price::new(dec!(10.5)).is_ok());
     }
 
     #[test]
     fn rejects_zero_price() {
-        assert!(Price::new(0.0).is_err());
+        assert!(Price::new(dec!(0.0)).is_err());
     }
 
     #[test]
     fn rejects_negative_price() {
-        assert!(Price::new(-1.0).is_err());
+        assert!(Price::new(dec!(-1.0)).is_err());
     }
 
-    #[test]
-    fn rejects_infinite_price() {
-        assert!(Price::new(f64::INFINITY).is_err());
-        assert!(Price::new(f64::NEG_INFINITY).is_err());
-    }
+    // #[test]
+    // fn rejects_infinite_price() {
+    //     assert!(Price::new(Decimal::INFINITY).is_err());
+    //     assert!(Price::new(Decimal::NEG_INFINITY).is_err());
+    // }
 
-    #[test]
-    fn rejects_nan_price() {
-        assert!(Price::new(f64::NAN).is_err());
-    }
+    // #[test]
+    // fn rejects_nan_price() {
+    //     assert!(Price::new(Decimal::NAN).is_err());
+    // }
 }

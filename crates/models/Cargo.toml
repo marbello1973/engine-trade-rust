@@ -5,6 +5,9 @@ edition = "2024"
 
 [dependencies]
 common = { path = "../../crates/common/" }
+rust_decimal = { version = "1.43.0", features = ["serde"] }
+rust_decimal_macros = "1.40.0"
+
 
 [dependencies.uuid]
 version = "1.24.0"

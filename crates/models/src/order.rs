@@ -79,13 +79,14 @@ impl Order {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rust_decimal_macros::dec;
 
     #[test]
     fn new_order_starts_in_created_status() {
         let order = Order::new(
             Symbol::new("BTCUSDT").unwrap(),
-            Price::new(10.0).unwrap(),
-            Quantity::new(1.0).unwrap(),
+            Price::new(dec!(10.0)).unwrap(),
+            Quantity::new(dec!(1.0)).unwrap(),
             OrderSide::Buy,
         );
         assert_eq!(order.status(), &OrderStatus::Created);
@@ -95,8 +96,8 @@ mod tests {
     fn created_order_can_be_submitted() {
         let mut order = Order::new(
             Symbol::new("BTCUSDT").unwrap(),
-            Price::new(10.0).unwrap(),
-            Quantity::new(1.0).unwrap(),
+            Price::new(dec!(10.0)).unwrap(),
+            Quantity::new(dec!(1.0)).unwrap(),
             OrderSide::Buy,
         );
         assert!(order.submit().is_ok());
@@ -107,8 +108,8 @@ mod tests {
     fn created_order_can_be_cancelled() {
         let mut order = Order::new(
             Symbol::new("BTCUSDT").unwrap(),
-            Price::new(10.0).unwrap(),
-            Quantity::new(1.0).unwrap(),
+            Price::new(dec!(10.0)).unwrap(),
+            Quantity::new(dec!(1.0)).unwrap(),
             OrderSide::Buy,
         );
         assert!(order.cancel().is_ok());
@@ -119,8 +120,8 @@ mod tests {
     fn submitted_order_can_be_cancelled() {
         let mut order = Order::new(
             Symbol::new("BTCUSDT").unwrap(),
-            Price::new(10.0).unwrap(),
-            Quantity::new(1.0).unwrap(),
+            Price::new(dec!(10.0)).unwrap(),
+            Quantity::new(dec!(1.0)).unwrap(),
             OrderSide::Buy,
         );
         assert!(order.submit().is_ok());
@@ -132,8 +133,8 @@ mod tests {
     fn submitted_order_can_be_filled() {
         let mut order = Order::new(
             Symbol::new("BTCUSDT").unwrap(),
-            Price::new(10.0).unwrap(),
-            Quantity::new(1.0).unwrap(),
+            Price::new(dec!(10.0)).unwrap(),
+            Quantity::new(dec!(1.0)).unwrap(),
             OrderSide::Buy,
         );
         order.submit().unwrap();
@@ -143,6 +144,15 @@ mod tests {
 
     #[test]
     fn filled_order_cannot_be_submitted() {
-        todo!()
+        let mut order = Order::new(
+            Symbol::new("BTCUSDT").unwrap(),
+            Price::new(dec!(10.0)).unwrap(),
+            Quantity::new(dec!(1.0)).unwrap(),
+            OrderSide::Buy,
+        );
+        order.submit().unwrap();
+        order.fill().unwrap();
+        assert_eq!(order.submit(), Err(EngineError::InvalidStateTransition));
+        assert_eq!(order.status(), &OrderStatus::Filled);
     }
 }

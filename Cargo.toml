@@ -2,3 +2,4 @@
 members = ["apps/terminal","crates/common", "crates/config", "crates/engine", "crates/exchange", "crates/logger", "crates/models", "crates/risk", "crates/storage", "crates/strategy"]
 
 resolver = "2"
+

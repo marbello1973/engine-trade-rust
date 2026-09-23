@@ -1,3 +1,3 @@
 pub mod strategy;
 
-pub use strategy::Strategy;
+pub use strategy::{ArbitrageOpportunity, ArbitragePath};

@@ -1,30 +1,26 @@
 use common::error::EngineError;
+use rust_decimal::Decimal;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Quantity {
-    value: f64,
+    value: Decimal,
 }
 
 impl Quantity {
-    pub fn new(value: f64) -> Result<Self, EngineError> {
+    pub fn new(value: Decimal) -> Result<Self, EngineError> {
         Self::validate(value)?;
         Ok(Self { value })
     }
 
-    fn validate(value: f64) -> Result<(), EngineError> {
-        if value.is_nan() {
+    fn validate(value: Decimal) -> Result<(), EngineError> {
+        if value <= Decimal::ZERO {
             return Err(EngineError::InvalidQuantity);
         }
-        if value.is_infinite() {
-            return Err(EngineError::InvalidQuantity);
-        }
-        if value <= 0.0 {
-            return Err(EngineError::InvalidQuantity);
-        }
+        
         Ok(())
     }
 
-    pub fn value(&self) -> f64 {
+    pub fn value(&self) -> Decimal {
         self.value
     }
 }
@@ -32,30 +28,31 @@ impl Quantity {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rust_decimal_macros::dec;
 
     #[test]
     fn creates_valid_quantity() {
-        assert!(Quantity::new(42.0).is_ok());
+        assert!(Quantity::new(dec!(42.0)).is_ok());
     }
 
     #[test]
     fn rejects_zero_quantity() {
-        assert!(Quantity::new(0.0).is_err());
+        assert!(Quantity::new(dec!(0.0)).is_err());
     }
 
     #[test]
     fn rejects_negative_quantity() {
-        assert!(Quantity::new(-1.0).is_err());
+        assert!(Quantity::new(dec!(-1.0)).is_err());
     }
 
-    #[test]
-    fn rejects_infinite_quantity() {
-        assert!(Quantity::new(f64::INFINITY).is_err());
-        assert!(Quantity::new(f64::NEG_INFINITY).is_err());
-    }
+    // #[test]
+    // fn rejects_infinite_quantity() {
+    //     assert!(Quantity::new(Decimal::INFINITY).is_err());
+    //     assert!(Quantity::new(Decimal::NEG_INFINITY).is_err());
+    // }
 
-    #[test]
-    fn rejects_nan_price() {
-        assert!(Quantity::new(f64::NAN).is_err());
-    }
+    // #[test]
+    // fn rejects_nan_quantity() {
+    //     assert!(Quantity::new(Decimal::NAN).is_err());
+    // }
 }
