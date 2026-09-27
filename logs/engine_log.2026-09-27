@@ -1,0 +1,3 @@
+2026-09-27T06:32:38.994169Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-27T06:32:38.994214Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history_jsonl"
+2026-09-27T06:32:38.994233Z  INFO engine::engine: Trading Engine iniciado.

@@ -5,14 +5,12 @@ use exchange::{ExecutionClient, MarketDataClient, MockExchange};
 use models::{
     order::Order, 
     order_side::OrderSide, 
-    //price::Price, 
     quantity::Quantity, 
-    //symbol::Symbol
 };
 use risk::{risk::RiskDecision, Risk};
 use config::Config;
 use logger::Logger;
-use storage::Storage;
+use storage::{ArbitrageRecord, Storage};
 use strategy::strategy::{Strategy, ArbitragePath};
 use rust_decimal::Decimal;
 
@@ -21,7 +19,6 @@ use rust_decimal::Decimal;
 /// de un exchange específico (Clean Architecture).
 
 pub struct Engine<M, E> where M: MarketDataClient, E: ExecutionClient {
-
     state: EngineState,
     config: Config,
     logger: Logger,
@@ -30,6 +27,15 @@ pub struct Engine<M, E> where M: MarketDataClient, E: ExecutionClient {
     risk: Risk,
     market_data: M,
     execution: E,
+}
+#[derive(Debug, Clone)]
+pub struct TriangularExecutionResult {
+    pub order_leg1: Order, 
+    pub order_leg2: Order, 
+    pub order_leg3: Order, 
+    pub initial_amount: Decimal, 
+    pub final_amount: Decimal, 
+    pub net_profit: Decimal,
 }
 
 impl<M, E> Engine<M, E> where M: MarketDataClient, E: ExecutionClient {
@@ -41,7 +47,7 @@ impl<M, E> Engine<M, E> where M: MarketDataClient, E: ExecutionClient {
         strategy: Strategy, 
         risk: Risk, 
         market_data: M, 
-        execution: E
+        execution: E,
     ) -> Self {
         Self {
             state: EngineState::Created,
@@ -59,11 +65,11 @@ impl<M, E> Engine<M, E> where M: MarketDataClient, E: ExecutionClient {
         match self.state {
             EngineState::Ready => {
                 self.state = EngineState::Running;
-                println!("Trading Engine iniciado.");
+                tracing::info!("Trading Engine iniciado.");
                 Ok(())
             }
             _ => {
-                println!(
+                tracing::info!(
                     "No es posible iniciar motor desde el estado {:?}...",
                     self.state
                 );
@@ -100,7 +106,11 @@ impl<M, E> Engine<M, E> where M: MarketDataClient, E: ExecutionClient {
     /// Executa un ciclo (tick) completo de inspección, análisis y ejecución.
     ///
     /// 1\. Consulta precios -&gt; 2\. Evalúa Estrategia -&gt; 3\. Filtra por Riesgo -&gt; 4\. Emite Orden
-    pub fn tick(&mut self, path: ArbitragePath, initial_amount: Decimal) -> Result<Option<Order>, EngineError> {
+    pub fn tick(
+        &mut self, 
+        path: ArbitragePath, 
+        initial_amount: Decimal
+    ) -> Result<Option<TriangularExecutionResult>, EngineError> {
         if self.state != EngineState::Running {
             return Err(EngineError::InvalidStateTransition);
         }
@@ -123,14 +133,67 @@ impl<M, E> Engine<M, E> where M: MarketDataClient, E: ExecutionClient {
             rate3,
         ){
             if let RiskDecision::Approved = self.risk.evaluate_opportunity(&opportunity) {
-                let order = Order::new(
+                let fee_factor = Decimal::ONE - Decimal::new(1, 3);
+                
+                // --- PATA 1: Comprar BTC con USDT (BTCUSDT) ---
+                let qty1 = initial_amount;
+                let order1 = Order::new(
                     path.leg1.clone(),
                     ticker1.ask_price,
-                    Quantity::new(initial_amount)?,
+                    Quantity::new(qty1)?,
                     OrderSide::Buy
                 );
-                let executed_order = self.execution.place_order(order)?;
-                return Ok(Some(executed_order));
+                let executed_order1 = self.execution.place_order(order1)?;
+                let btc_obtained = (initial_amount / rate1) * fee_factor;
+                
+                // --- PATA 2: Comprar ETH con BTC (ETHBTC) ---
+                let qty2 = btc_obtained;
+                let order2 = Order::new(
+                    path.leg2.clone(),
+                    ticker2.ask_price,
+                    Quantity::new(qty2)?,
+                    OrderSide::Buy
+                );
+                let executed_order2 = self.execution.place_order(order2)?;
+                let eth_obtained = (btc_obtained * rate2) * fee_factor;
+            
+                // --- PATA 3: Vender ETH por USDT (ETHUSDT) ---
+                let qty3 = eth_obtained;
+                let order3 = Order::new(
+                    path.leg3.clone(),
+                    ticker2.ask_price,
+                    Quantity::new(qty3)?,
+                    OrderSide::Buy
+                );
+                let executed_order3 = self.execution.place_order(order3)?;
+                let final_usdt = (eth_obtained * rate3) * fee_factor;
+                
+                let net_profit = final_usdt - initial_amount;
+
+                let record = ArbitrageRecord {
+                    id: std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .unwrap_or_default()
+                        .as_secs(),
+                    timestamp_epoch_secs: std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .unwrap_or_default()
+                        .as_secs(),
+                    path_symbol: format!("{}-{}-{}", path.leg1.as_str(), path.leg2.as_str(), path.leg3.as_str()),
+                    initial_amount,
+                    final_amount: final_usdt,
+                    net_profit,               
+                };
+                let _ = self.storage.save_record(&record);
+
+                return Ok(Some(TriangularExecutionResult { 
+                    order_leg1: executed_order1, 
+                    order_leg2: executed_order2, 
+                    order_leg3: executed_order3, 
+                    initial_amount, 
+                    final_amount: final_usdt, 
+                    net_profit 
+                }));
             }
         }
         Ok(None)
@@ -164,6 +227,7 @@ mod tests {
             Risk::default(),
             mock1,
             mock2,
+            
         )
     }
         

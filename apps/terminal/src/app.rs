@@ -25,9 +25,9 @@ pub struct App {
 
 impl App {
     pub fn new() -> Result<Self, EngineError> {
-        println!("==================================================");
-        println!("   ENGINE TRADE RUST - ARBITRAGE BOT SIMULATOR    ");
-        println!("==================================================\n");
+        tracing::info!("==================================================");
+        tracing::info!("   ENGINE TRADE RUST - ARBITRAGE BOT SIMULATOR    ");
+        tracing::info!("==================================================\n");
 
         // 1. Instanciar infraestructura y componentes
         let config = Config::new();
@@ -117,15 +117,21 @@ impl App {
         });
 
         match self.engine.tick(self.path.clone(), self.initial_amount) {
-            Ok(Some(order)) => {
-                self.executed_orders_count += 1;
-                self.accumulated_profit += dec!(11.50);
+            Ok(Some(result)) => {
+                self.executed_orders_count += 3;
+                self.accumulated_profit += result.net_profit;
                 self.logs.push(format!( 
-                    "🚀 [Ciclo #{}] Orden Ejecutada: {} | Precio: {} | Cant: {}", 
-                    self.cycle_count, 
-                    order.symbol().as_str(), 
-                    order.price().value(), 
-                    order.quantity().value() 
+                    "🚀 [CICLO #{}] TRIÁNGULO EJECUTADO | Ganancia Neta: +{:.4} USDT",
+                    self.cycle_count, result.net_profit
+                ));
+                self.logs.push(format!( 
+                    " ├── 1. {} @ {} | 2. {} @ {} | 3. {} @ {}", 
+                    result.order_leg1.symbol().as_str(), 
+                    result.order_leg1.price().value(), 
+                    result.order_leg2.symbol().as_str(), 
+                    result.order_leg2.price().value(), 
+                    result.order_leg3.symbol().as_str(), 
+                    result.order_leg3.price().value(), 
                 ));
             }
             Ok(None) => {

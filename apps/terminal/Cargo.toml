@@ -17,4 +17,7 @@ rust_decimal = { version = "1.43.0", features = ["serde"] }
 rust_decimal_macros = "1.40.0"
 ratatui = "0.30.2"
 crossterm ="0.29.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+tracing-appender = "0.2"
 

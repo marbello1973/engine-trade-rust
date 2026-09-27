@@ -2,7 +2,7 @@ use ratatui::{
     layout::{Constraint, Direction, Layout, Rect}, 
     style::{Color, Modifier, Style}, 
     text::{Line, Span}, 
-    widgets::{Block, Borders, Cell, Paragraph, Row, Table, Wrap}, 
+    widgets::{Block, Borders, Cell, Paragraph, Row, Table}, 
     Frame, 
 };
 use crate::app::App;

@@ -19,6 +19,7 @@ pub fn init() -> io::Result<TuiTerminal> {
     let backend = CrosstermBackend::new(stdout());
     let mut terminal = Terminal::new(backend)?;
     terminal.hide_cursor()?;
+    terminal.clear()?;
 
     // Hook para restaurar la terminal en caso de pánico (panic)
     let original_hook = std::panic::take_hook();
