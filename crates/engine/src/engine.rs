@@ -1,26 +1,57 @@
-//! Motor principal del sistema
-use crate::EngineBuilder;
-use crate::EngineState;
+///! Motor principal del sistema
+use crate::{EngineBuilder, EngineState};
 use common::{error::EngineError, traits::Initializable};
+use exchange::{ExecutionClient, MarketDataClient, MockExchange};
+use models::{
+    order::Order, 
+    order_side::OrderSide, 
+    //price::Price, 
+    quantity::Quantity, 
+    //symbol::Symbol
+};
+use risk::{risk::RiskDecision, Risk};
 use config::Config;
 use logger::Logger;
 use storage::Storage;
+use strategy::strategy::{Strategy, ArbitragePath};
+use rust_decimal::Decimal;
 
-pub struct Engine {
+/// Orquestador central del bot de trading.
+/// Utiliza genéricos M (MarketData) y E (Execution) para desvincularse
+/// de un exchange específico (Clean Architecture).
+
+pub struct Engine<M, E> where M: MarketDataClient, E: ExecutionClient {
+
     state: EngineState,
     config: Config,
     logger: Logger,
     storage: Storage,
+    strategy: Strategy,
+    risk: Risk,
+    market_data: M,
+    execution: E,
 }
 
-impl Engine {
+impl<M, E> Engine<M, E> where M: MarketDataClient, E: ExecutionClient {
     /// Crea una nueva instancia del motor
-    pub fn new(config: Config, logger: Logger, storage: Storage) -> Self {
+    pub fn new(
+        config: Config, 
+        logger: Logger, 
+        storage: Storage, 
+        strategy: Strategy, 
+        risk: Risk, 
+        market_data: M, 
+        execution: E
+    ) -> Self {
         Self {
             state: EngineState::Created,
             config,
             logger,
             storage,
+            strategy,
+            risk,
+            market_data,
+            execution,
         }
     }
 
@@ -29,15 +60,16 @@ impl Engine {
             EngineState::Ready => {
                 self.state = EngineState::Running;
                 println!("Trading Engine iniciado.");
+                Ok(())
             }
             _ => {
                 println!(
                     "No es posible iniciar motor desde el estado {:?}...",
                     self.state
                 );
+                Err(EngineError::InvalidStateTransition)
             }
         }
-        Ok(())
     }
 
     pub fn initialize(&mut self) -> Result<(), EngineError> {
@@ -49,41 +81,170 @@ impl Engine {
         Ok(())
     }
 
+    /// Devuelve el estado actual del motor
     pub fn state(&self) -> EngineState {
         self.state
     }
 
-    pub fn builder() -> EngineBuilder {
+    /// Devuelve un builder para crear una instancia del motor
+    pub fn builder() -> EngineBuilder<MockExchange, MockExchange> {
         EngineBuilder::new()
+    }
+
+    /// Detiene el motor de forma controlada.
+    pub fn stop(&mut self) -> Result<(), EngineError> {
+        self.state = EngineState::Stopped;
+        Ok(())
+    }
+
+    /// Executa un ciclo (tick) completo de inspección, análisis y ejecución.
+    ///
+    /// 1\. Consulta precios -&gt; 2\. Evalúa Estrategia -&gt; 3\. Filtra por Riesgo -&gt; 4\. Emite Orden
+    pub fn tick(&mut self, path: ArbitragePath, initial_amount: Decimal) -> Result<Option<Order>, EngineError> {
+        if self.state != EngineState::Running {
+            return Err(EngineError::InvalidStateTransition);
+        }
+
+        // Paso 1: Consultar precios en tiempo real para las 3 patas del triángulo
+        let ticker1 = self.market_data.get_ticker(&path.leg1)?;
+        let ticker2 = self.market_data.get_ticker(&path.leg2)?;
+        let ticker3 = self.market_data.get_ticker(&path.leg3)?; 
+
+        let rate1 = ticker1.ask_price.value();
+        let rate2 = ticker2.ask_price.value();
+        let rate3 = ticker3.ask_price.value();
+
+        // Paso 2: Evaluar la rentabilidad del ciclo con la Estrategia
+        if let Some(opportunity) = self.strategy.evaluate_triangular_cycle(
+            path.clone(), 
+            initial_amount, 
+            rate1, 
+            rate2, 
+            rate3,
+        ){
+            if let RiskDecision::Approved = self.risk.evaluate_opportunity(&opportunity) {
+                let order = Order::new(
+                    path.leg1.clone(),
+                    ticker1.ask_price,
+                    Quantity::new(initial_amount)?,
+                    OrderSide::Buy
+                );
+                let executed_order = self.execution.place_order(order)?;
+                return Ok(Some(executed_order));
+            }
+        }
+        Ok(None)
+    }
+
+    pub fn market_data_mut(&mut self) -> &mut M {
+        &mut self.market_data
     }
 }
 
 /// Tests
-#[cfg(test)]
+#[cfg(test)] 
 mod tests {
     use super::*;
+    use models::{
+        price::Price,
+        symbol::Symbol,
+    };
     use common::error::EngineError;
+    use exchange::OrderBookTicker;
+    use rust_decimal_macros::dec;
+
+    fn create_test_engine() -> Engine<MockExchange, MockExchange> {
+        let mock1 = MockExchange::new();
+        let mock2 = MockExchange::new();
+        Engine::new(
+            Config::new(),
+            Logger::new(),
+            Storage::new(),
+            Strategy::default(),
+            Risk::default(),
+            mock1,
+            mock2,
+        )
+    }
+        
+
 
     #[test]
     fn engine_starts_in_created_state() {
-        let engine = Engine::new(
-            config::Config::new(),
-            logger::Logger::new(),
-            storage::Storage::new(),
-        );
+        let engine = create_test_engine();
         assert_eq!(engine.state(), EngineState::Created);
     }
 
     #[test]
-    fn engine_changes_to_running() -> Result<(), EngineError> {
-        let mut engine = Engine::new(
-            config::Config::new(),
-            logger::Logger::new(),
-            storage::Storage::new(),
-        );
+    fn engine_initializes_and_runs_correctly() -> Result<(), EngineError> {
+        let mut engine = create_test_engine();
         engine.initialize()?;
+        assert_eq!(engine.state(), EngineState::Ready);
+
         engine.run()?;
         assert_eq!(engine.state(), EngineState::Running);
         Ok(())
     }
+
+    #[test]
+    fn engine_executes_triangular_arbitrage_tick() -> Result<(), EngineError> {
+        let leg1 = Symbol::new("BTCUSDT").unwrap();
+        let leg2 = Symbol::new("ETHUSDT").unwrap();
+        let leg3 = Symbol::new("ETHBTC").unwrap();
+
+        let mut mock_market = MockExchange::new();
+
+        mock_market.set_ticker(OrderBookTicker {
+            symbol: leg1.clone(),
+            bid_price: Price::new(dec!(5000.0)).unwrap(),
+            bid_quantity: Quantity::new(dec!(10.0)).unwrap(),
+            ask_price: Price::new(dec!(0.02)).unwrap(),
+            ask_quantity: Quantity::new(dec!(10.0)).unwrap(),
+        });
+
+        mock_market.set_ticker(OrderBookTicker {
+            symbol: leg2.clone(),
+            bid_price: Price::new(dec!(15.0)).unwrap(),
+            bid_quantity: Quantity::new(dec!(100.0)).unwrap(),
+            ask_price: Price::new(dec!(16.005)).unwrap(),
+            ask_quantity: Quantity::new(dec!(100.0)).unwrap(),
+        });
+
+        mock_market.set_ticker(OrderBookTicker {
+            symbol: leg3.clone(),
+            bid_price: Price::new(dec!(35.003)).unwrap(),
+            bid_quantity: Quantity::new(dec!(1000.0)).unwrap(),
+            ask_price: Price::new(dec!(36.0031)).unwrap(),
+            ask_quantity: Quantity::new(dec!(1000.0)).unwrap(),
+        });
+
+        let mock_exec = MockExchange::new();
+
+        let mut engine = Engine::new(
+            Config::new(),
+            Logger::new(),
+            Storage::new(),
+            Strategy::default(),
+            Risk::default(),
+            mock_market,
+            mock_exec,
+        );
+
+        engine.initialize()?;
+        engine.run()?;
+
+        let path = ArbitragePath {
+            leg1: leg1.clone(),
+            leg2: leg2.clone(),
+            leg3: leg3.clone(),
+        };
+        let result = engine.tick(path, dec!(500.0))?;
+        assert!(result.is_some());
+        Ok(())
+    }
 }
+
+
+
+
+ 

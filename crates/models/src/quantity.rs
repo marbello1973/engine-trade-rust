@@ -1,7 +1,7 @@
 use common::error::EngineError;
 use rust_decimal::Decimal;
 
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Quantity {
     value: Decimal,
 }
@@ -44,15 +44,4 @@ mod tests {
     fn rejects_negative_quantity() {
         assert!(Quantity::new(dec!(-1.0)).is_err());
     }
-
-    // #[test]
-    // fn rejects_infinite_quantity() {
-    //     assert!(Quantity::new(Decimal::INFINITY).is_err());
-    //     assert!(Quantity::new(Decimal::NEG_INFINITY).is_err());
-    // }
-
-    // #[test]
-    // fn rejects_nan_quantity() {
-    //     assert!(Quantity::new(Decimal::NAN).is_err());
-    // }
 }

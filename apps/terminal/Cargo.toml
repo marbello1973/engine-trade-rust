@@ -9,3 +9,12 @@ config = { path = "../../crates/config/" }
 logger = { path = "../../crates/logger/" }
 storage = { path = "../../crates/storage/" }
 common = { path = "../../crates/common/" }
+exchange = { path = "../../crates/exchange"}
+strategy = { path = "../../crates/strategy"}
+risk = { path = "../../crates/risk"}
+models = { path = "../../crates/models"}
+rust_decimal = { version = "1.43.0", features = ["serde"] }
+rust_decimal_macros = "1.40.0"
+ratatui = "0.30.2"
+crossterm ="0.29.0"
+

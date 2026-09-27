@@ -5,6 +5,13 @@ edition = "2024"
 
 [dependencies]
 common = { path = "../common" }
+models = { path = "../models" }
+strategy = { path = "../strategy" }
+risk = { path = "../risk" }
+exchange = { path = "../exchange" }
 config = { path = "../config" }
 logger = { path = "../logger" }
 storage = { path = "../storage" }
+rust_decimal = { version = "1.43.0", features = ["serde"] }
+rust_decimal_macros = "1.40.0"
+

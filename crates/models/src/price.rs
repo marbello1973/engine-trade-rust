@@ -1,7 +1,7 @@
 use common::error::EngineError;
 use rust_decimal::Decimal;
 
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Price {
     value: Decimal,
 }
@@ -43,15 +43,4 @@ mod tests {
     fn rejects_negative_price() {
         assert!(Price::new(dec!(-1.0)).is_err());
     }
-
-    // #[test]
-    // fn rejects_infinite_price() {
-    //     assert!(Price::new(Decimal::INFINITY).is_err());
-    //     assert!(Price::new(Decimal::NEG_INFINITY).is_err());
-    // }
-
-    // #[test]
-    // fn rejects_nan_price() {
-    //     assert!(Price::new(Decimal::NAN).is_err());
-    // }
 }
