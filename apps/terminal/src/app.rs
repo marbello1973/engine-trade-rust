@@ -7,7 +7,7 @@ use models::{Price, Quantity, Symbol};
 use risk::Risk;
 use rust_decimal::Decimal;
 use rust_decimal_macros::dec;
-use std::{thread, time::Duration};
+//use std::{thread, time::Duration};
 use storage::Storage;
 use strategy::strategy::{ArbitragePath, Strategy};
 
