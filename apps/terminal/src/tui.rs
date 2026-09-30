@@ -1,14 +1,10 @@
-use std::io::{self, stdout, Stdout};
-use crossterm::{ 
-    execute, 
-    terminal::{
-        disable_raw_mode, enable_raw_mode, 
-        EnterAlternateScreen, 
-        LeaveAlternateScreen
-    }, 
+use crossterm::{
+    execute,
+    terminal::{EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode},
 };
-use ratatui::backend::CrosstermBackend;
 use ratatui::Terminal;
+use ratatui::backend::CrosstermBackend;
+use std::io::{self, Stdout, stdout};
 
 pub type TuiTerminal = Terminal<CrosstermBackend<Stdout>>;
 
@@ -27,12 +23,11 @@ pub fn init() -> io::Result<TuiTerminal> {
         let _ = restore();
         original_hook(panic_info);
     }));
-        Ok(terminal)
+    Ok(terminal)
 }
 
-pub fn restore() -> io::Result<()> { 
-    disable_raw_mode()?; 
-    execute!(stdout(), 
-    LeaveAlternateScreen)?; 
-    Ok(()) 
+pub fn restore() -> io::Result<()> {
+    disable_raw_mode()?;
+    execute!(stdout(), LeaveAlternateScreen)?;
+    Ok(())
 }

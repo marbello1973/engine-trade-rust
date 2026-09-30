@@ -20,9 +20,6 @@ impl Default for Logger {
     }
 }
 
-
-
-
 impl Logger {
     pub fn new() -> Self {
         Self { 
@@ -37,14 +34,17 @@ impl Initializable for Logger {
         if self.initialized {
             return Ok(());
         }
+        // Crear directorio de logs si no existe
         std::fs::create_dir_all("logs").map_err(|_| EngineError::InvalidStateTransition)?;
+
+        // Configurar appender no bloqueante a archivo
         let file_appender = tracing_appender::rolling::daily("logs", "engine_log");
         let (non_blocking, guard) = tracing_appender::non_blocking(file_appender);
 
         let filter = EnvFilter::try_from_default_env()
             .unwrap_or_else(|_| EnvFilter::new("info"));
 
-        tracing_subscriber::registry()
+        let _ = tracing_subscriber::registry()
             .with(filter)
             .with(
                 fmt::layer()
@@ -52,7 +52,7 @@ impl Initializable for Logger {
                     .with_ansi(false)
                     .with_target(true)
 
-            ).init();
+            ).try_init();
 
             self._guard = Some(guard);
             self.initialized = true;

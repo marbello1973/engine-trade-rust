@@ -1,7 +1,8 @@
 ///! Motor principal del sistema
 use crate::{EngineBuilder, EngineState};
+
 use common::{error::EngineError, traits::Initializable};
-use exchange::{ExecutionClient, MarketDataClient, MockExchange};
+use exchange::{ExecutionClient, MarketDataClient, MockExchange, OrderBookTicker};
 use models::{
     order::Order, 
     order_side::OrderSide, 
@@ -120,9 +121,10 @@ impl<M, E> Engine<M, E> where M: MarketDataClient, E: ExecutionClient {
         let ticker2 = self.market_data.get_ticker(&path.leg2)?;
         let ticker3 = self.market_data.get_ticker(&path.leg3)?; 
 
-        let rate1 = ticker1.ask_price.value();
-        let rate2 = ticker2.ask_price.value();
-        let rate3 = ticker3.ask_price.value();
+        // Calcular las TASAS REALES DE CONVERSIÓN para multiplicar en evaluate\_triangular\_cycle:
+        let rate1 = Decimal::ONE / ticker1.ask_price.value(); // USDT -&gt; BTC (1 / Ask) 
+        let rate2 = Decimal::ONE / ticker2.ask_price.value(); // BTC -&gt; ETH (1 / Ask) 
+        let rate3 = ticker3.bid_price.value(); // ETH -&gt; USDT (Bid directo)
 
         // Paso 2: Evaluar la rentabilidad del ciclo con la Estrategia
         if let Some(opportunity) = self.strategy.evaluate_triangular_cycle(
@@ -133,7 +135,8 @@ impl<M, E> Engine<M, E> where M: MarketDataClient, E: ExecutionClient {
             rate3,
         ){
             if let RiskDecision::Approved = self.risk.evaluate_opportunity(&opportunity) {
-                let fee_factor = Decimal::ONE - Decimal::new(1, 3);
+                // Factor de comisión extraído dinámicamente de la configuración
+                let fee_factor = Decimal::ONE - self.config.trading.taker_fee_rate;
                 
                 // --- PATA 1: Comprar BTC con USDT (BTCUSDT) ---
                 let qty1 = initial_amount;
@@ -144,7 +147,7 @@ impl<M, E> Engine<M, E> where M: MarketDataClient, E: ExecutionClient {
                     OrderSide::Buy
                 );
                 let executed_order1 = self.execution.place_order(order1)?;
-                let btc_obtained = (initial_amount / rate1) * fee_factor;
+                let btc_obtained = (initial_amount * rate1) * fee_factor;
                 
                 // --- PATA 2: Comprar ETH con BTC (ETHBTC) ---
                 let qty2 = btc_obtained;
@@ -161,9 +164,9 @@ impl<M, E> Engine<M, E> where M: MarketDataClient, E: ExecutionClient {
                 let qty3 = eth_obtained;
                 let order3 = Order::new(
                     path.leg3.clone(),
-                    ticker2.ask_price,
+                    ticker3.bid_price,
                     Quantity::new(qty3)?,
-                    OrderSide::Buy
+                    OrderSide::Sell
                 );
                 let executed_order3 = self.execution.place_order(order3)?;
                 let final_usdt = (eth_obtained * rate3) * fee_factor;
@@ -199,9 +202,23 @@ impl<M, E> Engine<M, E> where M: MarketDataClient, E: ExecutionClient {
         Ok(None)
     }
 
+    /// Devuelve una referencia de solo lectura al Storage interno 
+    pub fn storage(&self) -> &Storage { &self.storage } 
+
     pub fn market_data_mut(&mut self) -> &mut M {
         &mut self.market_data
     }
+
+    /// Permite a la TUI o clientes externos actualizar un ticker en MarketData 
+    pub fn update_ticker(&mut self, ticker: OrderBookTicker) -> Result<(), EngineError> { 
+        self.market_data.update_ticker(ticker) 
+    } 
+    
+    /// Retorna \`true\` si el estado actual del motor es Running 
+    pub fn is_running(&self) -> bool { 
+        self.state == EngineState::Running 
+    }
+
 }
 
 /// Tests

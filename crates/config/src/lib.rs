@@ -6,3 +6,5 @@ pub mod logging;
 pub mod trading;
 
 pub use config::Config;
+pub use binance::BinanceConfig;
+pub use trading::TradingConfig;

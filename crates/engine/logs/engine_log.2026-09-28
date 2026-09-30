@@ -1,0 +1,12 @@
+2026-09-28T01:14:02.234409Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T01:14:02.234475Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history_jsonl"
+2026-09-28T01:14:02.234507Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T01:14:02.245184Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T01:14:02.245241Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history_jsonl"
+2026-09-28T01:14:02.245272Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T01:15:10.974327Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T01:15:10.974375Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history_jsonl"
+2026-09-28T01:15:10.974399Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T01:15:10.982835Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T01:15:10.982886Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history_jsonl"
+2026-09-28T01:15:10.982910Z  INFO engine::engine: Trading Engine iniciado.

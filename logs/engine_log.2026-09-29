@@ -1,0 +1,268 @@
+2026-09-29T00:13:42.277812Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T00:13:42.277860Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T00:13:42.277871Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T00:13:42.277877Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-29T01:21:25.310115Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T01:21:25.310168Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T01:21:25.310180Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T01:21:25.310186Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-29T02:57:19.010014Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T02:57:19.010069Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T02:57:19.010080Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T02:57:19.010086Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-29T02:59:04.231832Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T02:59:04.231885Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T02:59:04.231896Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T02:59:04.231902Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-29T03:06:35.770279Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T03:06:35.770335Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T03:06:35.770346Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T03:06:35.770351Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-29T03:08:52.120712Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T03:08:52.120765Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T03:08:52.120776Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T03:08:52.120782Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-29T03:50:32.877774Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T03:50:32.877830Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T03:50:32.877841Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T03:50:32.877847Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-29T03:54:16.850029Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T03:54:16.850090Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T03:54:16.850101Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T03:54:16.850107Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-29T03:57:04.442325Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T03:57:04.557780Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T03:57:04.557827Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T03:57:04.557834Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T03:58:35.531866Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T03:58:35.633068Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T03:58:35.633127Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T03:58:35.633139Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T04:43:55.786416Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T04:43:55.889863Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T04:43:55.889909Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T04:43:55.889915Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T04:43:55.890047Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://testnet.binance.vision/ws/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T04:43:55.890139Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T04:43:57.395930Z ERROR terminal: Error en la conexión WebSocket de Binance: Http(Response { status: 404, version: HTTP/1.1, headers: {"content-type": "text/plain; charset=utf-8", "content-length": "0", "connection": "close", "date": "Tue, 29 Sep 2026 04:43:57 GMT", "server": "nginx", "x-content-type-options": "nosniff", "x-frame-options": "DENY", "x-xss-protection": "1; mode=block", "referrer-policy": "strict-origin-when-cross-origin", "cache-control": "no-cache, no-store, must-revalidate", "cache-control": "no-cache, no-store, must-revalidate", "pragma": "no-cache", "pragma": "no-cache", "expires": "0", "expires": "0", "content-security-policy": "script-src 'sha256-8rTv0XbuhE9VroM+gPsPBCS+7P0VFxh12bkJeTKB0jc=' 'self'; style-src 'sha256-SIlMRF7ZGxHFfmI30v8SSMFG3/6imlhmhhxiwAW1KVY=' 'sha256-TKWwNGvTrInWzDg/ZE2fW0l0M+5ORfHqGt2IugPqkXc=' https://bin.bnbstatic.com; font-src https://bin.bnbstatic.com; img-src https://bin.bnbstatic.com; default-src 'self'", "strict-transport-security": "max-age=31536000; includeSubdomains", "x-cache": "Error from cloudfront", "via": "1.1 33c9ed0572905e127041940d813197d2.cloudfront.net (CloudFront)", "x-amz-cf-pop": "BOG51-P2", "x-amz-cf-id": "Y6dLSpGe4rNiUwMjBfDaxd2SMSLbHY7no4m90SKrAwdeznxKhNCuTw=="}, body: Some([]) })
+2026-09-29T04:51:23.433230Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T04:51:23.539598Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T04:51:23.539652Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T04:51:23.539659Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T04:51:23.539801Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T04:51:23.539883Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T04:51:24.882969Z ERROR terminal: Error en la conexión WebSocket de Binance: Http(Response { status: 404, version: HTTP/1.1, headers: {"content-type": "text/plain; charset=utf-8", "content-length": "0", "connection": "close", "date": "Tue, 29 Sep 2026 04:51:24 GMT", "server": "nginx", "x-content-type-options": "nosniff", "x-frame-options": "DENY", "x-xss-protection": "1; mode=block", "referrer-policy": "strict-origin-when-cross-origin", "cache-control": "no-cache, no-store, must-revalidate", "cache-control": "no-cache, no-store, must-revalidate", "pragma": "no-cache", "pragma": "no-cache", "expires": "0", "expires": "0", "content-security-policy": "script-src 'sha256-8rTv0XbuhE9VroM+gPsPBCS+7P0VFxh12bkJeTKB0jc=' 'self'; style-src 'sha256-SIlMRF7ZGxHFfmI30v8SSMFG3/6imlhmhhxiwAW1KVY=' 'sha256-TKWwNGvTrInWzDg/ZE2fW0l0M+5ORfHqGt2IugPqkXc=' https://bin.bnbstatic.com; font-src https://bin.bnbstatic.com; img-src https://bin.bnbstatic.com; default-src 'self'", "strict-transport-security": "max-age=31536000; includeSubdomains", "x-cache": "Error from cloudfront", "via": "1.1 34e0f4f9b808f0084495b599f401017c.cloudfront.net (CloudFront)", "x-amz-cf-pop": "BOG51-P2", "x-amz-cf-id": "A2kaqa4EIfPH1-45ZsryOio2vG37o9LM3hYs82l5dy-pmT30EOO4Vg=="}, body: Some([]) })
+2026-09-29T04:55:56.248568Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T04:55:56.348278Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T04:55:56.348323Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T04:55:56.348330Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T04:55:56.348466Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T04:55:56.348559Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T04:55:57.675848Z ERROR terminal: Error en la conexión WebSocket de Binance: Http(Response { status: 404, version: HTTP/1.1, headers: {"content-type": "text/plain; charset=utf-8", "content-length": "0", "connection": "close", "date": "Tue, 29 Sep 2026 04:55:57 GMT", "server": "nginx", "x-content-type-options": "nosniff", "x-frame-options": "DENY", "x-xss-protection": "1; mode=block", "referrer-policy": "strict-origin-when-cross-origin", "cache-control": "no-cache, no-store, must-revalidate", "cache-control": "no-cache, no-store, must-revalidate", "pragma": "no-cache", "pragma": "no-cache", "expires": "0", "expires": "0", "content-security-policy": "script-src 'sha256-8rTv0XbuhE9VroM+gPsPBCS+7P0VFxh12bkJeTKB0jc=' 'self'; style-src 'sha256-SIlMRF7ZGxHFfmI30v8SSMFG3/6imlhmhhxiwAW1KVY=' 'sha256-TKWwNGvTrInWzDg/ZE2fW0l0M+5ORfHqGt2IugPqkXc=' https://bin.bnbstatic.com; font-src https://bin.bnbstatic.com; img-src https://bin.bnbstatic.com; default-src 'self'", "strict-transport-security": "max-age=31536000; includeSubdomains", "x-cache": "Error from cloudfront", "via": "1.1 737d923d6f9eed7679ab2bbfa62466ce.cloudfront.net (CloudFront)", "x-amz-cf-pop": "BOG51-P2", "x-amz-cf-id": "0hCCLr3iNH6_CeRvTVXXQUq5La3JvFSMWblyjHciAXTO8UDgZJVG4Q=="}, body: Some([]) })
+2026-09-29T05:09:30.816420Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T05:09:30.919908Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T05:09:30.919957Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T05:09:30.919964Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T05:09:30.920095Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T05:09:30.920187Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T05:09:32.782096Z ERROR terminal: Error en la conexión WebSocket de Binance: Http(Response { status: 404, version: HTTP/1.1, headers: {"content-type": "text/plain; charset=utf-8", "content-length": "0", "connection": "close", "date": "Tue, 29 Sep 2026 05:09:32 GMT", "server": "nginx", "x-content-type-options": "nosniff", "x-frame-options": "DENY", "x-xss-protection": "1; mode=block", "referrer-policy": "strict-origin-when-cross-origin", "cache-control": "no-cache, no-store, must-revalidate", "cache-control": "no-cache, no-store, must-revalidate", "pragma": "no-cache", "pragma": "no-cache", "expires": "0", "expires": "0", "content-security-policy": "script-src 'sha256-8rTv0XbuhE9VroM+gPsPBCS+7P0VFxh12bkJeTKB0jc=' 'self'; style-src 'sha256-SIlMRF7ZGxHFfmI30v8SSMFG3/6imlhmhhxiwAW1KVY=' 'sha256-TKWwNGvTrInWzDg/ZE2fW0l0M+5ORfHqGt2IugPqkXc=' https://bin.bnbstatic.com; font-src https://bin.bnbstatic.com; img-src https://bin.bnbstatic.com; default-src 'self'", "strict-transport-security": "max-age=31536000; includeSubdomains", "x-cache": "Error from cloudfront", "via": "1.1 3bd2b0db765b745409c925b2fb8bc936.cloudfront.net (CloudFront)", "x-amz-cf-pop": "BOG51-P2", "x-amz-cf-id": "tUu6ynaRpNYHYH7K4jhKiEBPBaOh1vQjadq8wzIwaDQXfHN_93h3yA=="}, body: Some([]) })
+2026-09-29T05:39:20.177884Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T05:39:20.277733Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T05:39:20.277781Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T05:39:20.277792Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T05:39:20.277933Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T05:39:20.278033Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T05:39:21.715245Z ERROR terminal: Error en la conexión WebSocket de Binance: Http(Response { status: 404, version: HTTP/1.1, headers: {"content-type": "text/plain; charset=utf-8", "content-length": "0", "connection": "close", "date": "Tue, 29 Sep 2026 05:39:21 GMT", "server": "nginx", "x-content-type-options": "nosniff", "x-frame-options": "DENY", "x-xss-protection": "1; mode=block", "referrer-policy": "strict-origin-when-cross-origin", "cache-control": "no-cache, no-store, must-revalidate", "cache-control": "no-cache, no-store, must-revalidate", "pragma": "no-cache", "pragma": "no-cache", "expires": "0", "expires": "0", "content-security-policy": "script-src 'sha256-8rTv0XbuhE9VroM+gPsPBCS+7P0VFxh12bkJeTKB0jc=' 'self'; style-src 'sha256-SIlMRF7ZGxHFfmI30v8SSMFG3/6imlhmhhxiwAW1KVY=' 'sha256-TKWwNGvTrInWzDg/ZE2fW0l0M+5ORfHqGt2IugPqkXc=' https://bin.bnbstatic.com; font-src https://bin.bnbstatic.com; img-src https://bin.bnbstatic.com; default-src 'self'", "strict-transport-security": "max-age=31536000; includeSubdomains", "x-cache": "Error from cloudfront", "via": "1.1 0769b7e9e983b0aad94f336ea8cfe756.cloudfront.net (CloudFront)", "x-amz-cf-pop": "BOG51-P2", "x-amz-cf-id": "5gRMfWs5GSp79BO5GxK-SgUvTFDrTzTcxRN5GKqCU-ISHIiwH449pA=="}, body: Some([]) })
+2026-09-29T05:51:30.284706Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T05:51:30.398293Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T05:51:30.398336Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T05:51:30.398342Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T05:51:30.398468Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T05:51:30.398595Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T05:51:31.815074Z ERROR terminal: Error en la conexión WebSocket de Binance: Http(Response { status: 404, version: HTTP/1.1, headers: {"content-type": "text/plain; charset=utf-8", "content-length": "0", "connection": "close", "date": "Tue, 29 Sep 2026 05:51:31 GMT", "server": "nginx", "x-content-type-options": "nosniff", "x-frame-options": "DENY", "x-xss-protection": "1; mode=block", "referrer-policy": "strict-origin-when-cross-origin", "cache-control": "no-cache, no-store, must-revalidate", "cache-control": "no-cache, no-store, must-revalidate", "pragma": "no-cache", "pragma": "no-cache", "expires": "0", "expires": "0", "content-security-policy": "script-src 'sha256-8rTv0XbuhE9VroM+gPsPBCS+7P0VFxh12bkJeTKB0jc=' 'self'; style-src 'sha256-SIlMRF7ZGxHFfmI30v8SSMFG3/6imlhmhhxiwAW1KVY=' 'sha256-TKWwNGvTrInWzDg/ZE2fW0l0M+5ORfHqGt2IugPqkXc=' https://bin.bnbstatic.com; font-src https://bin.bnbstatic.com; img-src https://bin.bnbstatic.com; default-src 'self'", "strict-transport-security": "max-age=31536000; includeSubdomains", "x-cache": "Error from cloudfront", "via": "1.1 587babab4b0607db9b8381eb9d67480e.cloudfront.net (CloudFront)", "x-amz-cf-pop": "BOG51-P2", "x-amz-cf-id": "RTxD9HXryg42cRG_rzc_vASBpeU9OWc8S2Fw4U-EMVPV2to9hp5hig=="}, body: Some([]) })
+2026-09-29T05:58:05.911431Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T05:58:06.023860Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T05:58:06.023902Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T05:58:06.023908Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T05:58:06.024038Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T05:58:06.024127Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T05:58:07.486612Z ERROR terminal: Error en la conexión WebSocket de Binance: Http(Response { status: 404, version: HTTP/1.1, headers: {"content-type": "text/plain; charset=utf-8", "content-length": "0", "connection": "close", "date": "Tue, 29 Sep 2026 05:58:07 GMT", "server": "nginx", "x-content-type-options": "nosniff", "x-frame-options": "DENY", "x-xss-protection": "1; mode=block", "referrer-policy": "strict-origin-when-cross-origin", "cache-control": "no-cache, no-store, must-revalidate", "cache-control": "no-cache, no-store, must-revalidate", "pragma": "no-cache", "pragma": "no-cache", "expires": "0", "expires": "0", "content-security-policy": "script-src 'sha256-8rTv0XbuhE9VroM+gPsPBCS+7P0VFxh12bkJeTKB0jc=' 'self'; style-src 'sha256-SIlMRF7ZGxHFfmI30v8SSMFG3/6imlhmhhxiwAW1KVY=' 'sha256-TKWwNGvTrInWzDg/ZE2fW0l0M+5ORfHqGt2IugPqkXc=' https://bin.bnbstatic.com; font-src https://bin.bnbstatic.com; img-src https://bin.bnbstatic.com; default-src 'self'", "strict-transport-security": "max-age=31536000; includeSubdomains", "x-cache": "Error from cloudfront", "via": "1.1 267d801905908eea2554ec7497b7a93e.cloudfront.net (CloudFront)", "x-amz-cf-pop": "BOG51-P2", "x-amz-cf-id": "1uA0ROnyWVrNyDSCB2h8IKV3gmH4rjEd7CdNtb7Ov5DBuhc8lyj2MQ=="}, body: Some([]) })
+2026-09-29T05:58:58.708393Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T05:58:58.808965Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T05:58:58.809023Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T05:58:58.809031Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T05:58:58.809210Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T05:58:58.809336Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T05:58:59.915344Z ERROR terminal: Error en la conexión WebSocket de Binance: Http(Response { status: 404, version: HTTP/1.1, headers: {"content-type": "text/plain; charset=utf-8", "content-length": "0", "connection": "close", "date": "Tue, 29 Sep 2026 05:58:59 GMT", "server": "nginx", "x-content-type-options": "nosniff", "x-frame-options": "DENY", "x-xss-protection": "1; mode=block", "referrer-policy": "strict-origin-when-cross-origin", "cache-control": "no-cache, no-store, must-revalidate", "cache-control": "no-cache, no-store, must-revalidate", "pragma": "no-cache", "pragma": "no-cache", "expires": "0", "expires": "0", "content-security-policy": "script-src 'sha256-8rTv0XbuhE9VroM+gPsPBCS+7P0VFxh12bkJeTKB0jc=' 'self'; style-src 'sha256-SIlMRF7ZGxHFfmI30v8SSMFG3/6imlhmhhxiwAW1KVY=' 'sha256-TKWwNGvTrInWzDg/ZE2fW0l0M+5ORfHqGt2IugPqkXc=' https://bin.bnbstatic.com; font-src https://bin.bnbstatic.com; img-src https://bin.bnbstatic.com; default-src 'self'", "strict-transport-security": "max-age=31536000; includeSubdomains", "x-cache": "Error from cloudfront", "via": "1.1 2bc7430ff23a5b570af35aced3cc3f5a.cloudfront.net (CloudFront)", "x-amz-cf-pop": "BOG51-P2", "x-amz-cf-id": "rNma2-dWiY-vMRgh3P_qkKsnhwMfICgqq_BDi2KEvkN4XD-hxrCKWQ=="}, body: Some([]) })
+2026-09-29T06:03:16.008556Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T06:03:16.114264Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T06:03:16.114307Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T06:03:16.114314Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T06:03:16.114460Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T06:03:16.114562Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T06:06:39.726572Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T06:06:39.830758Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T06:06:39.830821Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T06:06:39.830837Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T06:06:39.831094Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T06:06:39.831145Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T06:08:32.774375Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T06:08:32.881653Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T06:08:32.881696Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T06:08:32.881702Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T06:08:32.881887Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T06:08:32.881940Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T06:15:27.266978Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T06:15:27.458298Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T06:15:27.458348Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T06:15:27.458358Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T06:15:27.458514Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T06:15:27.458628Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T06:15:28.900442Z ERROR terminal: Error en la conexión WebSocket de Binance: Http(Response { status: 404, version: HTTP/1.1, headers: {"content-type": "text/plain; charset=utf-8", "content-length": "0", "connection": "close", "date": "Tue, 29 Sep 2026 06:15:28 GMT", "server": "nginx", "x-content-type-options": "nosniff", "x-frame-options": "DENY", "x-xss-protection": "1; mode=block", "referrer-policy": "strict-origin-when-cross-origin", "cache-control": "no-cache, no-store, must-revalidate", "cache-control": "no-cache, no-store, must-revalidate", "pragma": "no-cache", "pragma": "no-cache", "expires": "0", "expires": "0", "content-security-policy": "script-src 'sha256-8rTv0XbuhE9VroM+gPsPBCS+7P0VFxh12bkJeTKB0jc=' 'self'; style-src 'sha256-SIlMRF7ZGxHFfmI30v8SSMFG3/6imlhmhhxiwAW1KVY=' 'sha256-TKWwNGvTrInWzDg/ZE2fW0l0M+5ORfHqGt2IugPqkXc=' https://bin.bnbstatic.com; font-src https://bin.bnbstatic.com; img-src https://bin.bnbstatic.com; default-src 'self'", "strict-transport-security": "max-age=31536000; includeSubdomains", "x-cache": "Error from cloudfront", "via": "1.1 f2a612fa9c445f2bfdb37359612d47fe.cloudfront.net (CloudFront)", "x-amz-cf-pop": "BOG51-P2", "x-amz-cf-id": "xA86AwNIduXOTEcOaGLfok2NWlW-ZOpmHfc1sILo21S84dRUXs0rfQ=="}, body: Some([]) })
+2026-09-29T06:18:39.508634Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T06:18:39.611429Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T06:18:39.611493Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T06:18:39.611512Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T06:18:39.611770Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T06:18:39.612737Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T06:18:41.207717Z ERROR terminal: Error en la conexión WebSocket de Binance: Http(Response { status: 404, version: HTTP/1.1, headers: {"content-type": "text/plain; charset=utf-8", "content-length": "0", "connection": "close", "date": "Tue, 29 Sep 2026 06:18:40 GMT", "server": "nginx", "x-content-type-options": "nosniff", "x-frame-options": "DENY", "x-xss-protection": "1; mode=block", "referrer-policy": "strict-origin-when-cross-origin", "cache-control": "no-cache, no-store, must-revalidate", "cache-control": "no-cache, no-store, must-revalidate", "pragma": "no-cache", "pragma": "no-cache", "expires": "0", "expires": "0", "content-security-policy": "script-src 'sha256-8rTv0XbuhE9VroM+gPsPBCS+7P0VFxh12bkJeTKB0jc=' 'self'; style-src 'sha256-SIlMRF7ZGxHFfmI30v8SSMFG3/6imlhmhhxiwAW1KVY=' 'sha256-TKWwNGvTrInWzDg/ZE2fW0l0M+5ORfHqGt2IugPqkXc=' https://bin.bnbstatic.com; font-src https://bin.bnbstatic.com; img-src https://bin.bnbstatic.com; default-src 'self'", "strict-transport-security": "max-age=31536000; includeSubdomains", "x-cache": "Error from cloudfront", "via": "1.1 b72fb914c00bad32e86c9031f1d415c6.cloudfront.net (CloudFront)", "x-amz-cf-pop": "BOG51-P2", "x-amz-cf-id": "a-oo2vHXgr3EXvZ_ol0pMek1icNP0BhFhtpF4tRiU2VfF3SCB_YBdg=="}, body: Some([]) })
+2026-09-29T06:21:25.944322Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T06:21:26.047737Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T06:21:26.047805Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T06:21:26.047821Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T06:21:26.048135Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T06:21:26.048296Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T06:21:27.197836Z ERROR terminal: Error en la conexión WebSocket de Binance: Http(Response { status: 404, version: HTTP/1.1, headers: {"content-type": "text/plain; charset=utf-8", "content-length": "0", "connection": "close", "date": "Tue, 29 Sep 2026 06:21:26 GMT", "server": "nginx", "x-content-type-options": "nosniff", "x-frame-options": "DENY", "x-xss-protection": "1; mode=block", "referrer-policy": "strict-origin-when-cross-origin", "cache-control": "no-cache, no-store, must-revalidate", "cache-control": "no-cache, no-store, must-revalidate", "pragma": "no-cache", "pragma": "no-cache", "expires": "0", "expires": "0", "content-security-policy": "script-src 'sha256-8rTv0XbuhE9VroM+gPsPBCS+7P0VFxh12bkJeTKB0jc=' 'self'; style-src 'sha256-SIlMRF7ZGxHFfmI30v8SSMFG3/6imlhmhhxiwAW1KVY=' 'sha256-TKWwNGvTrInWzDg/ZE2fW0l0M+5ORfHqGt2IugPqkXc=' https://bin.bnbstatic.com; font-src https://bin.bnbstatic.com; img-src https://bin.bnbstatic.com; default-src 'self'", "strict-transport-security": "max-age=31536000; includeSubdomains", "x-cache": "Error from cloudfront", "via": "1.1 78bfed3a70ffd0c502e40ead80ffeb98.cloudfront.net (CloudFront)", "x-amz-cf-pop": "BOG51-P2", "x-amz-cf-id": "_SwKsS13dEOWWGgVy_JHkMje5BTBOmWJH0PUt4Qj12vdwvjcNc3T7g=="}, body: Some([]) })
+2026-09-29T17:13:13.339067Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T17:13:13.438770Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T17:13:13.438821Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T17:13:13.438829Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T17:13:13.438964Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T17:13:13.439039Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T17:13:14.560484Z ERROR terminal: Error en la conexión WebSocket de Binance: Http(Response { status: 404, version: HTTP/1.1, headers: {"content-type": "text/plain; charset=utf-8", "content-length": "0", "connection": "close", "date": "Tue, 29 Sep 2026 17:13:14 GMT", "server": "nginx", "x-content-type-options": "nosniff", "x-frame-options": "DENY", "x-xss-protection": "1; mode=block", "referrer-policy": "strict-origin-when-cross-origin", "cache-control": "no-cache, no-store, must-revalidate", "cache-control": "no-cache, no-store, must-revalidate", "pragma": "no-cache", "pragma": "no-cache", "expires": "0", "expires": "0", "content-security-policy": "script-src 'sha256-8rTv0XbuhE9VroM+gPsPBCS+7P0VFxh12bkJeTKB0jc=' 'self'; style-src 'sha256-SIlMRF7ZGxHFfmI30v8SSMFG3/6imlhmhhxiwAW1KVY=' 'sha256-TKWwNGvTrInWzDg/ZE2fW0l0M+5ORfHqGt2IugPqkXc=' https://bin.bnbstatic.com; font-src https://bin.bnbstatic.com; img-src https://bin.bnbstatic.com; default-src 'self'", "strict-transport-security": "max-age=31536000; includeSubdomains", "x-cache": "Error from cloudfront", "via": "1.1 f2a612fa9c445f2bfdb37359612d47fe.cloudfront.net (CloudFront)", "x-amz-cf-pop": "BOG51-P2", "x-amz-cf-id": "XMsBZeGCvE6nMoLC5sGwllgaXjRJw2U9AXBVrCR69rPWUZquYXOPFw=="}, body: Some([]) })
+2026-09-29T17:14:21.431697Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T17:14:21.536904Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T17:14:21.536951Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T17:14:21.536958Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T17:14:21.537091Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T17:14:21.537167Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T17:20:58.751601Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T17:20:58.851886Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T17:20:58.851952Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T17:20:58.851970Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T17:20:58.852115Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T17:20:58.852586Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T17:24:31.533496Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T17:24:31.643342Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T17:24:31.643391Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T17:24:31.643402Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T17:24:31.643570Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T17:24:31.643645Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T17:34:08.099869Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T17:34:08.262584Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T17:34:08.262665Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T17:34:08.262685Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T17:34:08.262980Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T17:34:08.263256Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T17:51:18.387228Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T17:51:18.488076Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T17:51:18.488129Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T17:51:18.488143Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T17:51:18.488321Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T17:51:18.488368Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T18:40:46.266808Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T18:40:46.570973Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T18:40:46.571033Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T18:40:46.571046Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T18:40:46.571227Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T18:40:46.571325Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T18:47:15.870915Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T18:47:15.979391Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T18:47:15.979440Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T18:47:15.979447Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T18:47:15.979587Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T18:47:15.979663Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T18:55:30.848094Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T18:55:30.949683Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T18:55:30.949734Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T18:55:30.949740Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T18:55:30.949989Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T18:55:30.950015Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T19:04:43.268867Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T19:04:43.367711Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T19:04:43.367757Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T19:04:43.367764Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T19:04:43.367905Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T19:04:43.367981Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T19:16:13.481899Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T19:16:13.673774Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T19:16:13.673833Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T19:16:13.673844Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T19:16:13.674007Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T19:16:13.674089Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T19:18:45.285109Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T19:18:45.389363Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T19:18:45.389410Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T19:18:45.389417Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T19:18:45.389558Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T19:18:45.389634Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T21:24:22.016318Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T21:24:22.134667Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T21:24:22.134715Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T21:24:22.134721Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T21:24:22.134866Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T21:24:22.134954Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T21:58:09.209688Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T21:58:09.308539Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T21:58:09.308585Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T21:58:09.308592Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T21:58:09.308726Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T21:58:09.308819Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T22:09:04.438381Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T22:09:04.536371Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T22:09:04.536422Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T22:09:04.536429Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T22:09:04.536556Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T22:09:04.536642Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T22:15:19.334246Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T22:15:19.433522Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T22:15:19.433570Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T22:15:19.433576Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T22:15:19.433709Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T22:15:19.433819Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T22:26:34.847865Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T22:26:34.981386Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T22:26:34.981433Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T22:26:34.981441Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T22:26:34.981667Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T22:26:34.981704Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T22:33:27.462381Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T22:33:27.571605Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T22:33:27.571651Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T22:33:27.571658Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T22:33:27.571788Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T22:33:27.571896Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T22:40:58.323028Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T22:40:58.430577Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T22:40:58.430624Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T22:40:58.430631Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T22:40:58.430766Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T22:40:58.430873Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T22:49:20.897090Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T22:49:21.000752Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T22:49:21.000807Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T22:49:21.000814Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T22:49:21.000942Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T22:49:21.001032Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T22:59:21.384423Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T22:59:21.485159Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-29T22:59:21.485204Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T22:59:21.485211Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T22:59:21.485343Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T22:59:21.485431Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-29T23:15:16.292982Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-29T23:15:16.402928Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-09-29T23:15:16.403000Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-29T23:15:16.403017Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-29T23:15:16.403197Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-29T23:15:16.403235Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"

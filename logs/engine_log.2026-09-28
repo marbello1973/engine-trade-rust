@@ -1,0 +1,111 @@
+2026-09-28T00:11:54.906082Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T00:11:54.906121Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history_jsonl"
+2026-09-28T00:11:54.906139Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T03:08:30.309404Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T03:08:30.309473Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history_jsonl"
+2026-09-28T03:08:30.309506Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T03:08:30.309525Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T03:08:53.147247Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T03:08:53.147297Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history_jsonl"
+2026-09-28T03:08:53.147309Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T03:08:53.147314Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T03:09:46.605874Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T03:09:46.605922Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history_jsonl"
+2026-09-28T03:09:46.605933Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T03:09:46.605939Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T03:10:51.786967Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T03:10:51.787012Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history_jsonl"
+2026-09-28T03:10:51.787023Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T03:10:51.787028Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T03:11:01.450052Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T03:11:01.450099Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history_jsonl"
+2026-09-28T03:11:01.450110Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T03:11:01.450116Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T03:17:45.033692Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T03:17:45.033746Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history_jsonl"
+2026-09-28T03:17:45.033757Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T03:17:45.033762Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T03:21:47.569947Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T03:21:47.570003Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history_jsonl"
+2026-09-28T03:21:47.570015Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T03:21:47.570020Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T03:42:31.886845Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T03:42:31.886891Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history_jsonl"
+2026-09-28T03:42:31.886902Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T03:42:31.886907Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T03:54:57.239918Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T03:54:57.239967Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history_jsonl"
+2026-09-28T03:54:57.239978Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T03:54:57.239984Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T04:55:12.727163Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T04:55:12.727301Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T04:55:12.727327Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T04:55:12.727343Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T20:28:36.089735Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T20:28:36.089786Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T20:28:36.089797Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T20:28:36.089803Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T20:53:12.413573Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T20:53:12.413641Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T20:53:12.413666Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T20:53:12.413676Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T20:57:12.434528Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T20:57:12.434583Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T20:57:12.434595Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T20:57:12.434610Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T21:17:40.300882Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T21:17:40.300929Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T21:17:40.300939Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T21:17:40.300944Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T21:20:33.316165Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T21:20:33.316218Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T21:20:33.316229Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T21:20:33.316234Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T21:31:46.628596Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T21:31:46.628657Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T21:31:46.628668Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T21:31:46.628674Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T21:42:53.639210Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T21:42:53.639260Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T21:42:53.639271Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T21:42:53.639276Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T22:02:59.266361Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T22:02:59.266416Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T22:02:59.266438Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T22:02:59.266451Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T22:11:50.465682Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T22:11:50.465729Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T22:11:50.465740Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T22:11:50.465747Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T22:19:10.406148Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T22:19:10.406196Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T22:19:10.406206Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T22:19:10.406212Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T22:40:50.271822Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T22:40:50.271869Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T22:40:50.271880Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T22:40:50.271885Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T22:44:50.466612Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T22:44:50.466662Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T22:44:50.466672Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T22:44:50.466678Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T23:18:46.119329Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T23:18:46.119377Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T23:18:46.119388Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T23:18:46.119394Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T23:30:59.117796Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T23:30:59.117847Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T23:30:59.117858Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T23:30:59.117863Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T23:36:21.026668Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T23:36:21.026717Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T23:36:21.026727Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T23:36:21.026733Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T23:39:53.101115Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T23:39:53.101271Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T23:39:53.101294Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T23:39:53.101303Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-09-28T23:52:13.153521Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-28T23:52:13.153572Z  INFO storage::storage: Storage inicializado correctamente path="arbitrage_history.jsonl"
+2026-09-28T23:52:13.153584Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-28T23:52:13.153599Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)

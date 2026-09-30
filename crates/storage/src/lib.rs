@@ -1,2 +1,2 @@
 mod storage;
-pub use storage::{Storage, ArbitrageRecord};
+pub use storage::{ArbitrageRecord, AuditEventType, AuditRecord, OrderAudit, Storage};
