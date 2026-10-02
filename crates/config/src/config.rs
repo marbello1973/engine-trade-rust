@@ -37,10 +37,10 @@ impl Config {
 
         let api_key = env::var("BINANCE_API_KEY").unwrap_or_default();
         let secret_key = env::var("BINANCE_SECRET_KEY").unwrap_or_default();
-        let rest_url = env::var("BINANCE_REST_URL")
-            .unwrap_or_else(|_| "https://testnet.binance.vision".to_string());
+        let rest_url =
+            env::var("BINANCE_REST_URL").unwrap_or_else(|_| "https://api.binance.com".to_string());
         let ws_url = env::var("BINANCE_WS_URL")
-            .unwrap_or_else(|_| "wss://stream.testnet.binance.vision".to_string());
+            .unwrap_or_else(|_| "wss://stream.binance.com:9443/ws".to_string());
 
         Self {
             initialized: false,

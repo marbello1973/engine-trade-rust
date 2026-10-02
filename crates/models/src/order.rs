@@ -1,10 +1,7 @@
 use common::error::EngineError;
 
 use crate::{
-    order_side::OrderSide, 
-    order_status::OrderStatus, 
-    price::Price, 
-    quantity::Quantity,
+    order_side::OrderSide, order_status::OrderStatus, price::Price, quantity::Quantity,
     symbol::Symbol,
 };
 

@@ -1,0 +1,93 @@
+2026-09-30T20:19:06.465412Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-30T20:19:06.564290Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-09-30T20:19:06.564342Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-30T20:19:06.564349Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-30T20:19:06.564493Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-30T20:19:06.564581Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-30T20:57:39.311285Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-30T20:57:39.413479Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-09-30T20:57:39.413542Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-30T20:57:39.413558Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-30T20:57:39.413709Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-30T20:57:39.413825Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-30T21:09:23.543004Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-30T21:09:23.645632Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-09-30T21:09:23.645676Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-30T21:09:23.645684Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-30T21:09:23.645874Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-30T21:09:23.645863Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-30T21:34:14.817232Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-30T21:34:14.921239Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-09-30T21:34:14.921288Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-30T21:34:14.921295Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-30T21:34:14.921430Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-30T21:34:14.921525Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-30T22:05:33.519918Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-30T22:05:33.618689Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-09-30T22:05:33.618742Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-30T22:05:33.618760Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-30T22:05:33.618913Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-30T22:05:33.619011Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-30T22:20:36.899472Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-30T22:20:36.998932Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-09-30T22:20:36.998978Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-30T22:20:36.998985Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-30T22:20:36.999124Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance Testnet...
+2026-09-30T22:20:36.999153Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-30T22:20:36.999211Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-30T22:38:12.445362Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-30T22:38:12.552577Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-09-30T22:38:12.552628Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-30T22:38:12.552635Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-30T22:38:12.552765Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance Testnet...
+2026-09-30T22:38:12.552816Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-30T22:38:12.552868Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-30T22:54:45.747843Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-30T22:54:45.849538Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-09-30T22:54:45.849594Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-30T22:54:45.849602Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-30T22:54:45.849775Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance Testnet...
+2026-09-30T22:54:45.849814Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-30T22:54:45.849943Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-30T22:59:10.757501Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-30T22:59:10.855457Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-09-30T22:59:10.855505Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-30T22:59:10.855511Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-30T22:59:10.855639Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance Testnet...
+2026-09-30T22:59:10.855678Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-30T22:59:10.855796Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-30T23:01:54.566683Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-30T23:01:54.669242Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-09-30T23:01:54.669292Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-30T23:01:54.669299Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-30T23:01:54.669437Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance Testnet...
+2026-09-30T23:01:54.669475Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-30T23:01:54.669570Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-30T23:13:19.756736Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-30T23:13:19.857243Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-09-30T23:13:19.857293Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-30T23:13:19.857300Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-30T23:13:19.857433Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance Testnet...
+2026-09-30T23:13:19.857467Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-30T23:13:19.857585Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-30T23:20:36.263280Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-30T23:20:36.361778Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-09-30T23:20:36.361826Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-30T23:20:36.361833Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-30T23:20:36.361972Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance Testnet...
+2026-09-30T23:20:36.362003Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-30T23:20:36.362124Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-30T23:30:15.128127Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-30T23:30:15.226858Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-09-30T23:30:15.226918Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-30T23:30:15.226927Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-30T23:30:15.227050Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance Testnet...
+2026-09-30T23:30:15.227096Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-30T23:30:15.227209Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-09-30T23:47:38.920167Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-09-30T23:47:39.019274Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-09-30T23:47:39.019324Z  INFO engine::engine: Trading Engine iniciado.
+2026-09-30T23:47:39.019331Z  INFO terminal: Motor iniciado en ENTORNO TESTNET (Binance)
+2026-09-30T23:47:39.019460Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance Testnet...
+2026-09-30T23:47:39.019488Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.testnet.binance.vision/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-09-30T23:47:39.019601Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"

@@ -1,5 +1,6 @@
 mod app;
 mod event;
+mod telegram;
 mod tui;
 mod ui;
 
@@ -9,6 +10,7 @@ use engine::startup::{EngineInstance, create_engine_from_config};
 use exchange::{BinanceWebSocketClient, OrderBookTicker};
 use logger::Logger;
 use risk::Risk;
+use std::time::Duration;
 use storage::Storage;
 use strategy::strategy::Strategy;
 use tokio::sync::mpsc;
@@ -46,14 +48,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // 3. Crear canal MPSC (capacidad de 100 tickers)
     let (tx, rx) = mpsc::channel::<OrderBookTicker>(100);
 
-    // 4. Si estamos en Testnet, lanzar el cliente WebSocket en segundo plano
+    // 4. Lanzar cliente WebSocket en segundo plano con Reconexión Automática y Exponential Backoff
     if config
         .trading
         .environment
         .to_lowercase()
         .contains("testnet")
+        || config.trading.environment.to_lowercase().contains("live")
     {
-        let base_ws_url = config
+        let base_ws = config
             .binance
             .ws_url
             .trim_end_matches('/')
@@ -61,14 +64,48 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         let ws_url = format!(
             "{}/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker",
-            base_ws_url
+            base_ws
         );
 
-        let ws_client = BinanceWebSocketClient::new(ws_url);
-
+        let tx_clone = tx.clone();
         tokio::spawn(async move {
-            if let Err(e) = ws_client.listen_book_tickers(tx).await {
-                tracing::error!("Error en la conexión WebSocket de Binance: {:?}", e);
+            let mut backoff_secs = 1u64;
+            let max_backoff_secs = 32u64;
+
+            loop {
+                let ws_client = BinanceWebSocketClient::new(ws_url.clone());
+                tracing::info!("🔌 Iniciando conexión WebSocket con Binance...");
+
+                let start_time = std::time::Instant::now();
+                let result = ws_client.listen_book_tickers(tx_clone.clone()).await;
+
+                // Si la conexión se mantuvo estable por más de 30 segundos, resetear el backoff a 1s
+                if start_time.elapsed() > Duration::from_secs(30) {
+                    backoff_secs = 1;
+                }
+
+                match result {
+                    Ok(_) => {
+                        tracing::warn!(
+                            "⚠️ Conexión WebSocket cerrada por el servidor. Reintentando..."
+                        );
+                    }
+                    Err(e) => {
+                        tracing::error!(
+                            "❌ Error en WebSocket de Binance: {:?}. Reintentando...",
+                            e
+                        );
+                    }
+                }
+
+                tracing::info!(
+                    "⏳ Esperando {}s antes de reconectar (Exponential Backoff)...",
+                    backoff_secs
+                );
+                tokio::time::sleep(Duration::from_secs(backoff_secs)).await;
+
+                // Escalado exponencial del intervalo (1s -> 2s -> 4s -> 8s -> 16s -> 32s)
+                backoff_secs = std::cmp::min(backoff_secs * 2, max_backoff_secs);
             }
         });
     }
