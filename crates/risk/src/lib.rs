@@ -1,3 +1,3 @@
 pub mod risk;
 
-pub use risk::Risk;
+pub use risk::RiskManager;

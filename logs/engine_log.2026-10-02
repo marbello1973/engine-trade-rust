@@ -619,3 +619,93 @@
 2026-10-02T18:56:16.394496Z  INFO terminal: ⏳ Esperando 1s antes de reconectar (Exponential Backoff)...
 2026-10-02T18:56:17.395191Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance...
 2026-10-02T18:56:17.395255Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.binance.com:9443/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-10-02T19:04:47.803043Z  WARN exchange::binance::ws_client: Servidor cerró la conexión WebSocket.
+2026-10-02T19:04:47.804135Z  WARN terminal: ⚠️ Conexión WebSocket cerrada por el servidor. Reintentando...
+2026-10-02T19:04:47.804172Z  INFO terminal: ⏳ Esperando 1s antes de reconectar (Exponential Backoff)...
+2026-10-02T19:04:48.805454Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance...
+2026-10-02T19:04:48.805500Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.binance.com:9443/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-10-02T19:10:08.108127Z ERROR exchange::binance::ws_client: Error leyendo del WebSocket: Protocol(ResetWithoutClosingHandshake)
+2026-10-02T19:10:08.109371Z  WARN terminal: ⚠️ Conexión WebSocket cerrada por el servidor. Reintentando...
+2026-10-02T19:10:08.109408Z  INFO terminal: ⏳ Esperando 1s antes de reconectar (Exponential Backoff)...
+2026-10-02T19:10:09.110171Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance...
+2026-10-02T19:10:09.110219Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.binance.com:9443/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-10-02T19:18:56.888231Z ERROR exchange::binance::ws_client: Error leyendo del WebSocket: Protocol(ResetWithoutClosingHandshake)
+2026-10-02T19:18:56.889377Z  WARN terminal: ⚠️ Conexión WebSocket cerrada por el servidor. Reintentando...
+2026-10-02T19:18:56.889418Z  INFO terminal: ⏳ Esperando 1s antes de reconectar (Exponential Backoff)...
+2026-10-02T19:18:57.890412Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance...
+2026-10-02T19:18:57.890465Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.binance.com:9443/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-10-02T20:02:32.310820Z  WARN exchange::binance::ws_client: Servidor cerró la conexión WebSocket.
+2026-10-02T20:02:32.312289Z  WARN terminal: ⚠️ Conexión WebSocket cerrada por el servidor. Reintentando...
+2026-10-02T20:02:32.312329Z  INFO terminal: ⏳ Esperando 1s antes de reconectar (Exponential Backoff)...
+2026-10-02T20:02:33.313423Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance...
+2026-10-02T20:02:33.313476Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.binance.com:9443/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-10-02T20:41:39.450290Z  WARN exchange::binance::ws_client: El canal de transmisión se ha cerrado: SendError { .. }
+2026-10-02T20:41:46.220199Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-02T20:41:46.220269Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-02T20:41:46.220289Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-02T20:41:46.220294Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-10-02T20:41:46.220482Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance...
+2026-10-02T20:41:46.220522Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.binance.com:9443/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-10-02T20:41:46.220528Z  WARN config::config: ❌ Error cargando .env: LineParse("BINANCE\\_API\\_KEY= ", 7)
+2026-10-02T20:41:53.094640Z ERROR terminal::app: ❌ Error enviando notificación Telegram: "Telegram API Error: {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
+2026-10-02T20:41:53.628792Z ERROR terminal::app: ❌ Error enviando notificación Telegram: "Telegram API Error: {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
+2026-10-02T20:48:56.310108Z ERROR exchange::binance::ws_client: Error leyendo del WebSocket: Io(Os { code: 104, kind: ConnectionReset, message: "Connection reset by peer" })
+2026-10-02T20:48:56.311606Z  WARN terminal: ⚠️ Conexión WebSocket cerrada por el servidor. Reintentando...
+2026-10-02T20:48:56.311650Z  INFO terminal: ⏳ Esperando 1s antes de reconectar (Exponential Backoff)...
+2026-10-02T20:48:57.313337Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance...
+2026-10-02T20:48:57.313400Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.binance.com:9443/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-10-02T22:43:12.552463Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-02T22:43:12.552528Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-02T22:43:12.552541Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-02T22:43:12.552547Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-10-02T22:43:12.552708Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance...
+2026-10-02T22:43:12.552744Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.binance.com:9443/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-10-02T22:43:12.552820Z  WARN config::config: ❌ Error cargando .env: LineParse("BINANCE\\_API\\_KEY= ", 7)
+2026-10-02T22:43:20.445656Z ERROR terminal::app: ❌ Error enviando notificación Telegram: "Telegram API Error: {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
+2026-10-02T22:43:21.330215Z ERROR terminal::app: ❌ Error enviando notificación Telegram: "Telegram API Error: {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
+2026-10-02T22:50:53.461171Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-02T22:50:53.461281Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-02T22:50:53.461303Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-02T22:50:53.461319Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-10-02T22:50:53.461520Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance...
+2026-10-02T22:50:53.461567Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.binance.com:9443/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-10-02T22:50:53.461579Z  WARN config::config: ❌ Error cargando .env: LineParse("BINANCE\\_API\\_KEY= ", 7)
+2026-10-02T22:54:33.189224Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-02T22:54:33.189291Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-02T22:54:33.189308Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-02T22:54:33.189314Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-10-02T22:54:33.189495Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance...
+2026-10-02T22:54:33.189533Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.binance.com:9443/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-10-02T22:54:33.189557Z  WARN config::config: ❌ Error cargando .env: LineParse("BINANCE\\_API\\_KEY= ", 7)
+2026-10-02T23:01:34.603220Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-02T23:01:34.603330Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-02T23:01:34.603355Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-02T23:01:34.603361Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-10-02T23:01:34.603594Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance...
+2026-10-02T23:01:34.603632Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.binance.com:9443/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-10-02T23:01:34.603651Z  WARN config::config: ❌ Error cargando .env: LineParse("BINANCE\\_API\\_KEY= ", 7)
+2026-10-02T23:03:41.153624Z ERROR terminal::app: ❌ Error enviando notificación Telegram: "Telegram API Error: {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
+2026-10-02T23:10:45.823336Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-02T23:10:45.823415Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-02T23:10:45.823440Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-02T23:10:45.823450Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-10-02T23:10:45.823698Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance...
+2026-10-02T23:10:45.823735Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.binance.com:9443/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-10-02T23:10:45.828289Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-10-02T23:10:51.543755Z ERROR terminal::app: ❌ Error enviando notificación Telegram: "Telegram API Error: {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
+2026-10-02T23:38:16.842616Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-02T23:38:16.842686Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-02T23:38:16.842704Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-02T23:38:16.842711Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-10-02T23:38:16.842899Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance...
+2026-10-02T23:38:16.842942Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.binance.com:9443/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-10-02T23:38:16.843116Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-10-02T23:38:23.321492Z ERROR terminal::app: ❌ Error enviando notificación Telegram: "Telegram API Error: {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
+2026-10-02T23:53:50.558206Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-02T23:53:50.558315Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-02T23:53:50.558379Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-02T23:53:50.558417Z  INFO terminal: Motor iniciado en ENTORNO MOCK (Simulación)
+2026-10-02T23:53:50.559163Z  INFO config::config: ✅ Archivo .env cargado correctamente desde: "/home/dmarbello/Proyectos/engine-trade-rust/.env"
+2026-10-02T23:53:50.559417Z  INFO terminal: 🔌 Iniciando conexión WebSocket con Binance...
+2026-10-02T23:53:50.559481Z  INFO exchange::binance::ws_client: Conectando al WebSocket de Binance: wss://stream.binance.com:9443/stream?streams=btcusdt@bookTicker/ethbtc@bookTicker/ethusdt@bookTicker
+2026-10-02T23:53:56.396278Z ERROR terminal::app: ❌ Error enviando notificación Telegram: "Telegram API Error: {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"

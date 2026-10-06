@@ -1,14 +1,10 @@
 [package]
 name = "models"
-version = "0.1.0"
-edition = "2024"
+version.workspace = true
+edition.workspace = true
 
 [dependencies]
-common = { path = "../../crates/common/" }
-rust_decimal = { version = "1.43.0", features = ["serde"] }
-rust_decimal_macros = "1.40.0"
-
-
-[dependencies.uuid]
-version = "1.24.0"
-features = [ "v4"]
+common = { workspace = true }
+rust_decimal = { workspace = true }
+rust_decimal_macros = { workspace = true }
+uuid = { workspace = true }

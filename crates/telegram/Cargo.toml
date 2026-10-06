@@ -1,0 +1,13 @@
+[package]
+name = "telegram"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+reqwest = { workspace = true }
+serde = { workspace = true }
+tracing = { workspace = true }
+tokio = { workspace = true }
+
+[dev-dependencies]
+dotenvy = { workspace = true }

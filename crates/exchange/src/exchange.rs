@@ -22,7 +22,6 @@ pub trait MarketDataClient {
 /// Contrato de ejecucion y gestion de órdenes.
 pub trait ExecutionClient {
     fn place_order(&mut self, order: Order) -> Result<Order, EngineError>;
-    fn cancel_order(&mut self, symbol: &Symbol) -> Result<(), EngineError>;
     fn get_order_status(&self, symbol: &Symbol) -> Result<OrderStatus, EngineError>;
 }
 
@@ -44,6 +43,8 @@ mod tests {
             ask_quantity: Quantity::new(dec!(2.0)).unwrap(),
         };
         mock.set_ticker(ticker);
+        // A-7: el simulador exige saldo real para llenar el BUY (costo 5,001).
+        mock.seed_balance("USDT", dec!(10000.0));
         mock
     }
 

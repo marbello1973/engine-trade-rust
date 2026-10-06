@@ -30,11 +30,12 @@ impl TelegramNotifier {
     }
 
     /// Inicializa las credenciales leídas desde variables de entorno .env
+    /// (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TELEGRAM_ENABLED`).
+    /// Sin token/chat_id el notificador queda inerte (envíos no-op): nunca se
+    /// manda a un chat por defecto hardcodeado (antes causaba "chat not found").
     pub fn from_env() -> Self {
-        let bot_token = std::env::var("TELEGRAM_BOT_TOKEN")
-            .unwrap_or_else(|_| "8900078466:AAF0TpK5RDGx0YcRbtrvQrqZlVTAXBNRRlE".to_string());
-        let chat_id =
-            std::env::var("TELEGRAM_CHAT_ID").unwrap_or_else(|_| "6781368741".to_string());
+        let bot_token = std::env::var("TELEGRAM_BOT_TOKEN").unwrap_or_default();
+        let chat_id = std::env::var("TELEGRAM_CHAT_ID").unwrap_or_default();
         let enabled = std::env::var("TELEGRAM_ENABLED")
             .map(|v| v.to_lowercase() == "true" || v == "1")
             .unwrap_or(true);
@@ -126,5 +127,37 @@ impl TelegramNotifier {
             capital
         );
         self.send_async(text);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Prueba manual de extremo a extremo: lee `TELEGRAM_*` del .env y envía un
+    /// mensaje real. Ignorada por defecto (usa la red); se lanza con:
+    /// `cargo test -p telegram -- --ignored --nocapture`
+    #[tokio::test]
+    #[ignore]
+    async fn send_test_message() {
+        // cargo ejecuta el test con CWD en crates/telegram: apuntamos al .env de la raíz
+        let _ = dotenvy::from_path(concat!(env!("CARGO_MANIFEST_DIR"), "/../../.env"));
+        let notifier = TelegramNotifier::from_env();
+
+        assert!(
+            notifier.enabled && !notifier.bot_token.is_empty() && !notifier.chat_id.is_empty(),
+            "falta config en .env: TELEGRAM_ENABLED/BOT_TOKEN/CHAT_ID"
+        );
+
+        notifier
+            .send_message(
+                "✅ <b>Prueba OK</b>: Telegram operativo desde <code>engine-trade-rust</code>.\nSi ves este mensaje, las alertas del bot están conectadas.",
+            )
+            .await
+            .expect("fallo enviando el mensaje de prueba");
+        println!(
+            "✅ Mensaje de prueba enviado al chat_id={}",
+            notifier.chat_id
+        );
     }
 }

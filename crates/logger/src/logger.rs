@@ -1,6 +1,6 @@
 use common::{error::EngineError, traits::Initializable};
 use tracing_appender::non_blocking::WorkerGuard;
-use tracing_subscriber::{fmt, prelude::*, EnvFilter};
+use tracing_subscriber::{EnvFilter, fmt, prelude::*};
 
 // #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 // pub enum LogLevel {
@@ -22,7 +22,7 @@ impl Default for Logger {
 
 impl Logger {
     pub fn new() -> Self {
-        Self { 
+        Self {
             initialized: false,
             _guard: None,
         }
@@ -41,8 +41,7 @@ impl Initializable for Logger {
         let file_appender = tracing_appender::rolling::daily("logs", "engine_log");
         let (non_blocking, guard) = tracing_appender::non_blocking(file_appender);
 
-        let filter = EnvFilter::try_from_default_env()
-            .unwrap_or_else(|_| EnvFilter::new("info"));
+        let filter = EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info"));
 
         let _ = tracing_subscriber::registry()
             .with(filter)
@@ -50,14 +49,14 @@ impl Initializable for Logger {
                 fmt::layer()
                     .with_writer(non_blocking)
                     .with_ansi(false)
-                    .with_target(true)
+                    .with_target(true),
+            )
+            .try_init();
 
-            ).try_init();
+        self._guard = Some(guard);
+        self.initialized = true;
 
-            self._guard = Some(guard);
-            self.initialized = true;
-
-            tracing::info!("Sistema de logging (tracing) inicalizado correctamente");
+        tracing::info!("Sistema de logging (tracing) inicalizado correctamente");
         Ok(())
     }
 }

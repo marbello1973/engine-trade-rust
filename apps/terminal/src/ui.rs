@@ -1,4 +1,5 @@
-use crate::app::App;
+use crate::app::{App, OperationMode};
+use domain::path::{LEG1, LEG2, LEG3};
 use ratatui::{
     Frame,
     layout::{Alignment, Constraint, Direction, Layout, Rect},
@@ -15,7 +16,8 @@ pub fn render(frame: &mut Frame, app: &App) {
         .constraints([
             Constraint::Length(4),  // 1. Header & Controls Bar
             Constraint::Length(11), // 2. Fila media (Mercado en Vivo + Métricas & Riesgo)
-            Constraint::Min(8),     // 3. Fila inferior (Registro + Diagnóstico)
+            Constraint::Length(9),  // 3. PASO 9: panel EXECUTION (por pata + P&L REAL)
+            Constraint::Min(8),     // 4. Fila inferior (Registro + Diagnóstico)
         ])
         .split(frame.area());
 
@@ -29,10 +31,21 @@ pub fn render(frame: &mut Frame, app: &App) {
     render_market_table(frame, app, middle_chunks[0]);
     render_metrics_panel(frame, app, middle_chunks[1]);
 
+    render_execution_panel(frame, app, main_chunks[2]);
+
+    // SEGUNDA ETAPA §20: sección única "TOP ARBITRAGE OPPORTUNITIES" sobre
+    // la fila inferior (sin rediseñar el resto de la TUI).
+    let lower_chunks = Layout::default()
+        .direction(Direction::Vertical)
+        .constraints([Constraint::Length(11), Constraint::Min(8)])
+        .split(main_chunks[3]);
+
+    render_opportunities(frame, app, lower_chunks[0]);
+
     let bottom_chunks = Layout::default()
         .direction(Direction::Horizontal)
         .constraints([Constraint::Percentage(50), Constraint::Percentage(50)])
-        .split(main_chunks[2]);
+        .split(lower_chunks[1]);
 
     render_operations_log(frame, app, bottom_chunks[0]);
     render_connection_diagnostics(frame, app, bottom_chunks[1]);
@@ -45,15 +58,19 @@ pub fn render(frame: &mut Frame, app: &App) {
 
 /// Header Principal con Badges de Estado y Barra de Atajos
 fn render_header(frame: &mut Frame, app: &App, area: Rect) {
-    let (status_str, status_color) = if app.circuit_breaker_triggered {
+    // PASO 8 (§Modo de operación): el badge de estado es el modo activo —
+    // OBSERVE/MANUAL/AUTO (el breaker, si está activo, manda sobre todo).
+    let (status_str, status_color) = if app.risk.circuit_breaker_triggered {
         ("🛑 BREAKER DETENIDO", Color::Red)
-    } else if app.is_running {
-        ("🟢 RUNNING", Color::Green)
     } else {
-        ("⏸️ PAUSED", Color::Yellow)
+        match app.mode {
+            OperationMode::Observe => ("👁️ OBSERVE", Color::Yellow),
+            OperationMode::Manual => ("🟢 MANUAL", Color::Green),
+            OperationMode::Auto => ("🤖 AUTO", Color::Magenta),
+        }
     };
 
-    let line1 = Line::from(vec![
+    let mut spans_line1 = vec![
         Span::styled(
             " ⚡ ENGINE TRADE RUST ",
             Style::default()
@@ -81,7 +98,26 @@ fn render_header(frame: &mut Frame, app: &App, area: Rect) {
                 .fg(Color::Cyan)
                 .add_modifier(Modifier::BOLD),
         ),
-    ]);
+    ];
+    // PASO 0 (§Comisión): el bloqueo LIVE por comisión se muestra SIEMPRE en
+    // la cabecera con su motivo completo (el detalle también queda en el log).
+    if let Some(reason) = &app.commission_block {
+        spans_line1.push(Span::raw(" │ "));
+        spans_line1.push(Span::styled(
+            format!(" 🛑 LIVE BLOQUEADO (COMISIÓN): {} ", reason),
+            Style::default().fg(Color::Red).add_modifier(Modifier::BOLD),
+        ));
+    }
+    // PASO 7 (§Parada de emergencia): estado del bloqueo total 'X', siempre
+    // visible en la cabecera mientras esté armado.
+    if app.emergency_stop {
+        spans_line1.push(Span::raw(" │ "));
+        spans_line1.push(Span::styled(
+            " 🚨🛑 PARADA DE EMERGENCIA (X) ",
+            Style::default().fg(Color::Red).add_modifier(Modifier::BOLD),
+        ));
+    }
+    let line1 = Line::from(spans_line1);
 
     let line2 = Line::from(vec![
         Span::styled(
@@ -120,12 +156,24 @@ fn render_header(frame: &mut Frame, app: &App, area: Rect) {
         ),
         Span::raw(" Sync Saldo │ "),
         Span::styled(
+            "[A]",
+            Style::default()
+                .fg(Color::Magenta)
+                .add_modifier(Modifier::BOLD),
+        ),
+        Span::raw(" Auto │ "),
+        Span::styled(
             "[P]",
             Style::default()
                 .fg(Color::Yellow)
                 .add_modifier(Modifier::BOLD),
         ),
         Span::raw(" Pausa │ "),
+        Span::styled(
+            "[X]",
+            Style::default().fg(Color::Red).add_modifier(Modifier::BOLD),
+        ),
+        Span::raw(" Parada Emergencia │ "),
         Span::styled(
             "[Q]",
             Style::default().fg(Color::Red).add_modifier(Modifier::BOLD),
@@ -147,6 +195,136 @@ fn render_header(frame: &mut Frame, app: &App, area: Rect) {
     frame.render_widget(header_paragraph, area);
 }
 
+/// PASO 9 (§TUI): panel EXECUTION — entorno (LIVE) + modo (OBSERVE/MANUAL/
+/// AUTO), `EXECUTION #N` con las 3 patas (estado, symbol, requestedQty,
+/// executedQty, avgFillPrice, fee), cartera INICIAL/FINAL con REAL P&L (y %),
+/// motivo exacto del rechazo/fallo/rollback y las banderas (parcial, rollback,
+/// bloqueo por comisión o slippage). Los datos salen de `OrderAudit` vía
+/// `ExecutionReport` — sin números teóricos ni matemática duplicada.
+fn render_execution_panel(frame: &mut Frame, app: &App, area: Rect) {
+    let block = Block::default()
+        .borders(Borders::ALL)
+        .title(" ⚙️ EXECUTION REPORT (PASO 9) ")
+        .title_style(
+            Style::default()
+                .fg(Color::Cyan)
+                .add_modifier(Modifier::BOLD),
+        )
+        .border_style(Style::default().fg(Color::DarkGray));
+
+    let dash = |v: &str| {
+        if v.is_empty() {
+            "—".to_string()
+        } else {
+            v.to_string()
+        }
+    };
+
+    let mut lines: Vec<Line> = Vec::new();
+    match &app.execution_report {
+        None => lines.push(Line::from(format!(
+            " Sin ejecuciones aún — ENTORNO: {} · MODO: {} — [T] dispara una ráfaga manual.",
+            app.environment.to_uppercase(),
+            app.mode.as_str()
+        ))),
+        Some(rep) => {
+            // Línea 1: EXECUTION #N · entorno · modo · banderas del evento
+            let env_color = if app.environment.eq_ignore_ascii_case("live") {
+                Color::Red
+            } else {
+                Color::Yellow
+            };
+            let mut head = vec![
+                Span::styled(
+                    format!(" EXECUTION #{} ", rep.n),
+                    Style::default()
+                        .fg(Color::Cyan)
+                        .add_modifier(Modifier::BOLD),
+                ),
+                Span::raw("│ "),
+                Span::styled(
+                    format!("{} ", app.environment.to_uppercase()),
+                    Style::default().fg(env_color).add_modifier(Modifier::BOLD),
+                ),
+                Span::raw("│ MODO: "),
+                Span::styled(
+                    format!("{} ", app.mode.as_str()),
+                    Style::default()
+                        .fg(Color::Green)
+                        .add_modifier(Modifier::BOLD),
+                ),
+            ];
+            for flag in &rep.flags {
+                head.push(Span::raw("│ "));
+                head.push(Span::styled(
+                    format!("{} ", flag),
+                    Style::default().fg(Color::Red).add_modifier(Modifier::BOLD),
+                ));
+            }
+            lines.push(Line::from(head));
+
+            // Línea 2: cabeceras de columnas
+            lines.push(Line::from(Span::styled(
+                " LEG │ ESTADO          │ SYMBOL  │ requestedQty     │ executedQty      │ avgFillPrice     │ fee",
+                Style::default().fg(Color::Yellow),
+            )));
+
+            // Filas 3-5: datos REALES por pata (derivados de OrderAudit)
+            let cell = |v: &str, w: usize| {
+                let s = if v.is_empty() { "—" } else { v };
+                format!("{:<width$}", s, width = w)
+            };
+            for (i, leg) in rep.legs.iter().enumerate() {
+                lines.push(Line::from(format!(
+                    " {}   │ {} │ {} │ {} │ {} │ {} │ {}",
+                    i + 1,
+                    cell(&leg.state, 15),
+                    cell(&leg.symbol, 7),
+                    cell(&leg.requested, 16),
+                    cell(&leg.executed, 16),
+                    cell(&leg.avg_fill, 16),
+                    cell(&leg.fee, 17),
+                )));
+            }
+
+            // Línea 6: cartera inicial/final y REAL P&L (misma fuente que
+            // las líneas 📊 y la auditoría — log_real_pnl)
+            if rep.final_portfolio.is_empty() {
+                lines.push(Line::from(format!(
+                    " INICIAL: {} │ FINAL: — │ REAL P&L: (en curso o sin cierre)",
+                    dash(&rep.initial_portfolio)
+                )));
+            } else {
+                lines.push(Line::from(format!(
+                    " INICIAL: {} │ FINAL: {} │ REAL P&L: {} USDT ({})",
+                    dash(&rep.initial_portfolio),
+                    dash(&rep.final_portfolio),
+                    dash(&rep.real_pnl),
+                    dash(&rep.real_pnl_pct)
+                )));
+            }
+
+            // Línea 7: MOTIVO EXACTO del rechazo/fallo o resultado final
+            let outcome = dash(&rep.outcome);
+            let outcome_color = if outcome.contains("RECHAZO")
+                || outcome.contains("FALLO")
+                || outcome.contains("ROLLBACK")
+                || outcome.contains("EN CURSO")
+            {
+                Color::Yellow
+            } else {
+                Color::Green
+            };
+            lines.push(Line::from(Span::styled(
+                format!(" RESULTADO/MOTIVO: {}", outcome),
+                Style::default().fg(outcome_color),
+            )));
+        }
+    }
+
+    frame.render_widget(Paragraph::new(lines).block(block), area);
+}
+
 /// Panel de Mercado en Vivo con Tabla Estructurada y Detalle de Patas
 fn render_market_table(frame: &mut Frame, app: &App, area: Rect) {
     let header_cells = ["Par", "Pata Arbitraje", "Precio Ask"].iter().map(|h| {
@@ -162,7 +340,7 @@ fn render_market_table(frame: &mut Frame, app: &App, area: Rect) {
     let rows = vec![
         Row::new(vec![
             Span::styled(
-                "BTCUSDT",
+                LEG1,
                 Style::default()
                     .fg(Color::White)
                     .add_modifier(Modifier::BOLD),
@@ -177,7 +355,7 @@ fn render_market_table(frame: &mut Frame, app: &App, area: Rect) {
         ]),
         Row::new(vec![
             Span::styled(
-                "ETHBTC",
+                LEG2,
                 Style::default()
                     .fg(Color::White)
                     .add_modifier(Modifier::BOLD),
@@ -192,7 +370,7 @@ fn render_market_table(frame: &mut Frame, app: &App, area: Rect) {
         ]),
         Row::new(vec![
             Span::styled(
-                "ETHUSDT",
+                LEG3,
                 Style::default()
                     .fg(Color::White)
                     .add_modifier(Modifier::BOLD),
@@ -207,7 +385,7 @@ fn render_market_table(frame: &mut Frame, app: &App, area: Rect) {
         ]),
     ];
 
-    let market_title = if app.environment.to_lowercase().contains("live") {
+    let market_title = if config::environment::is_live(&app.environment) {
         " 📈 Mercado en Vivo (Binance Mainnet) "
     } else {
         " 📈 Mercado en Vivo (Binance Testnet) "
@@ -266,7 +444,7 @@ fn render_metrics_panel(frame: &mut Frame, app: &App, area: Rect) {
 
     let (in_cooldown, remaining_secs) = app.is_in_cooldown();
 
-    let (risk_badge, risk_style) = if app.circuit_breaker_triggered {
+    let (risk_badge, risk_style) = if app.risk.circuit_breaker_triggered {
         (
             "🛑 BREAKER DETENIDO",
             Style::default().fg(Color::Red).add_modifier(Modifier::BOLD),
@@ -312,18 +490,24 @@ fn render_metrics_panel(frame: &mut Frame, app: &App, area: Rect) {
         ])
         .split(panel_chunks[0]);
 
+    let total_est = app.get_total_portfolio_value();
+
     let card_cap_act = Paragraph::new(vec![
         Line::from(Span::styled(
-            "Cap. Actual",
+            "Cap. Actual (Est.)",
             Style::default()
                 .fg(Color::DarkGray)
                 .add_modifier(Modifier::BOLD),
         )),
         Line::from(Span::styled(
-            format!("{:.2} USDT", app.initial_amount),
+            format!("{:.2} USD", total_est),
             Style::default()
-                .fg(Color::White)
+                .fg(Color::Green)
                 .add_modifier(Modifier::BOLD),
+        )),
+        Line::from(Span::styled(
+            format!("({:.2} USDT Líq.)", app.initial_amount),
+            Style::default().fg(Color::Gray),
         )),
     ])
     .alignment(Alignment::Center)
@@ -342,7 +526,7 @@ fn render_metrics_panel(frame: &mut Frame, app: &App, area: Rect) {
                 .add_modifier(Modifier::BOLD),
         )),
         Line::from(Span::styled(
-            format!("{:.2} USDT", app.session_start_capital),
+            format!("{:.2} USD", app.session_start_capital),
             Style::default().fg(Color::White),
         )),
     ])
@@ -362,7 +546,7 @@ fn render_metrics_panel(frame: &mut Frame, app: &App, area: Rect) {
                 .add_modifier(Modifier::BOLD),
         )),
         Line::from(Span::styled(
-            format!("{:+.2} USDT ({:+.2}%)", app.accumulated_profit, return_pct),
+            format!("{:+.2} USD ({:+.2}%)", app.accumulated_profit, return_pct),
             Style::default()
                 .fg(profit_color)
                 .add_modifier(Modifier::BOLD),
@@ -426,9 +610,9 @@ fn render_metrics_panel(frame: &mut Frame, app: &App, area: Rect) {
             Span::styled(
                 format!(
                     "Max DD: {:.1}%   │   Cooldown: {}s   │   Debounce: {}s",
-                    app.max_drawdown_pct * dec!(100.0),
-                    app.cooldown_duration_secs,
-                    app.auto_burst_cooldown_secs
+                    app.risk.max_drawdown_pct * dec!(100.0),
+                    app.risk.cooldown_duration_secs,
+                    app.risk.auto_burst_cooldown_secs
                 ),
                 Style::default().fg(Color::Gray),
             ),
@@ -491,7 +675,7 @@ fn render_connection_diagnostics(frame: &mut Frame, app: &App, area: Rect) {
         Color::Red
     };
 
-    let ws_host = if app.environment.to_lowercase().contains("live") {
+    let ws_host = if config::environment::is_live(&app.environment) {
         "stream.binance.com:9443"
     } else {
         "stream.testnet.binance.vision"
@@ -517,7 +701,16 @@ fn render_connection_diagnostics(frame: &mut Frame, app: &App, area: Rect) {
         ]),
         Line::from(vec![
             Span::styled("Suscripciones: ", Style::default().fg(Color::DarkGray)),
-            Span::styled("3 Streams [@bookTicker]", Style::default().fg(Color::Cyan)),
+            Span::styled(
+                // Nº real de streams suscritos (antes: hardcode "3 Streams",
+                // desactualizado desde la SEGUNDA ETAPA: 725 streams en LIVE).
+                if app.ws_subscribed_streams > 0 {
+                    format!("{} Streams [@bookTicker]", app.ws_subscribed_streams)
+                } else {
+                    "0 Streams (modo Mock)".to_string()
+                },
+                Style::default().fg(Color::Cyan),
+            ),
         ]),
         Line::from(vec![
             Span::styled("Retención Crypto: ", Style::default().fg(Color::DarkGray)),
@@ -571,11 +764,103 @@ fn render_connection_diagnostics(frame: &mut Frame, app: &App, area: Rect) {
 }
 
 /// Modal Flotante Rediseñado: Reporte de Auditoría y Estadísticas Históricas con Tabla Estructurada y Alineada
+/// SEGUNDA ETAPA §20: sección "TOP ARBITRAGE OPPORTUNITIES" — contadores,
+/// principales rechazos y TOP 5 rankeados por NET PROFIT (§15).
+/// Solo evaluación: nada de esta sección dispara órdenes (§21).
+fn render_opportunities(frame: &mut Frame, app: &App, area: Rect) {
+    use domain::evaluate::OpportunityStatus;
+
+    let block = Block::default()
+        .borders(Borders::ALL)
+        .title(" 🎯 TOP ARBITRAGE OPPORTUNITIES (evaluación — sin ejecución) ");
+
+    let report = &app.scan_report;
+    let mut lines = vec![
+        Line::from(format!(
+            "Triangles discovered: {} | Evaluated: {} | Executable: {} | Rejected: {}",
+            report.discovered, report.evaluated, report.executable, report.rejected
+        )),
+        Line::from(format!(
+            "Capital de evaluación: {:.6} USDT | Principales rechazos: {}",
+            app.initial_amount,
+            if report.rejection_counts.is_empty() {
+                "—".to_string()
+            } else {
+                report
+                    .rejection_counts
+                    .iter()
+                    .take(3)
+                    .map(|(code, n)| format!("{} ({})", code, n))
+                    .collect::<Vec<_>>()
+                    .join(" · ")
+            }
+        )),
+        Line::from(""),
+    ];
+
+    if report.ranked.is_empty() {
+        lines.push(Line::from(
+            "Sin candidatos todavía (aguardando exchangeInfo + tickers, o modo Mock sin REST).",
+        ));
+    }
+
+    for entry in &report.ranked {
+        let o = &entry.opp;
+        let net = o
+            .net_profit
+            .map(|n| format!("{:+.6} USDT", n))
+            .unwrap_or_else(|| "—".to_string());
+        let line = match o.status {
+            OpportunityStatus::Executable => Line::from(vec![
+                Span::styled(
+                    format!("#{} ", entry.rank),
+                    Style::default().fg(Color::Yellow),
+                ),
+                Span::raw(format!("{} ", o.route)),
+                Span::styled(
+                    format!(
+                        "{} ({:+.3}%) fees {:.6} spread {:.4}% liq {} → EXECUTABLE",
+                        net,
+                        o.profit_percent.unwrap_or_default() * dec!(100.0),
+                        o.total_fee_usdt.unwrap_or_default(),
+                        o.spread_total.unwrap_or_default() * dec!(100.0),
+                        match o.liquidity_ok {
+                            Some(true) => "OK",
+                            Some(false) => "INSUFICIENTE",
+                            None => "—",
+                        },
+                    ),
+                    Style::default().fg(Color::Green),
+                ),
+            ]),
+            OpportunityStatus::Rejected => Line::from(vec![
+                Span::styled(
+                    format!("#{} ", entry.rank),
+                    Style::default().fg(Color::DarkGray),
+                ),
+                Span::raw(format!("{} {} ", o.route, net)),
+                Span::styled(
+                    format!("RECHAZADA: {}", o.reason.unwrap_or("REJECTED")),
+                    Style::default().fg(Color::Red),
+                ),
+            ]),
+        };
+        lines.push(line);
+    }
+
+    frame.render_widget(
+        Paragraph::new(lines)
+            .block(block)
+            .wrap(Wrap { trim: false }),
+        area,
+    );
+}
+
 fn render_report_modal(frame: &mut Frame, app: &App) {
     let area = centered_rect(88, 80, frame.area());
     frame.render_widget(Clear, area); // Limpia la superficie previa bajo el modal
 
-    let summary = app.load_audit_summary();
+    let summary = app.storage.load_audit_summary();
 
     let total_bursts = summary.burst_completed_count + summary.rollback_count;
     let win_rate = if total_bursts > 0 {

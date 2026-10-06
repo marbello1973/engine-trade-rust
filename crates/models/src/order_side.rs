@@ -5,6 +5,14 @@ pub enum OrderSide {
 }
 
 impl OrderSide {
+    /// Devuelve la representación requerida por la API de Binance ("BUY" / "SELL")
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            OrderSide::Buy => "BUY",
+            OrderSide::Sell => "SELL",
+        }
+    }
+
     pub fn opposite(&self) -> Self {
         match self {
             OrderSide::Buy => OrderSide::Sell,
@@ -33,7 +41,7 @@ mod tests {
     }
 
     #[test]
-    fn sell_opposite_is_buy(){
+    fn sell_opposite_is_buy() {
         assert_eq!(OrderSide::Sell.opposite(), OrderSide::Buy);
     }
 }

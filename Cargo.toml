@@ -1,5 +1,55 @@
 [workspace]
-members = ["apps/terminal","crates/common", "crates/config", "crates/engine", "crates/exchange", "crates/logger", "crates/models", "crates/risk", "crates/storage", "crates/strategy"]
+members = ["apps/terminal","crates/common", "crates/config", "crates/domain", "crates/engine", "crates/exchange", "crates/logger", "crates/models", "crates/risk", "crates/storage", "crates/strategy", "crates/telegram"]
 
 resolver = "2"
 
+# Metadatos de paquete compartidos: los miembros usan
+# `version.workspace = true` y `edition.workspace = true`.
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+# Única fuente de verdad de todas las dependencias del workspace.
+# Cada miembro las hereda con `dep = { workspace = true }`.
+# Para actualizar una versión o feature: cámbiala aquí y nada más.
+[workspace.dependencies]
+# ---- Crates internos (path) ----
+common = { path = "crates/common" }
+config = { path = "crates/config" }
+domain = { path = "crates/domain" }
+engine = { path = "crates/engine" }
+exchange = { path = "crates/exchange" }
+logger = { path = "crates/logger" }
+models = { path = "crates/models" }
+risk = { path = "crates/risk" }
+storage = { path = "crates/storage" }
+strategy = { path = "crates/strategy" }
+telegram = { path = "crates/telegram" }
+
+# ---- Numérico ----
+rust_decimal = { version = "1.43.0", features = ["serde"] }
+rust_decimal_macros = "1.40.0"
+
+# ---- Serialización ----
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# ---- Asíncrono, red y TUI ----
+tokio = { version = "1.38", features = ["full"] }
+reqwest = { version = "0.13.5", features = ["json"] }
+tokio-tungstenite = { version = "0.30", features = ["native-tls"] }
+futures-util = "0.3.34"
+ratatui = "0.30.2"
+crossterm = { version = "0.29.0", features = ["event-stream"] }
+
+# ---- Logging ----
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+tracing-appender = "0.2"
+
+# ---- Criografía y utilidades ----
+hmac = "0.13.0"
+sha2 = "0.11.0"
+hex = "0.4"
+uuid = { version = "1.24.0", features = ["v4"] }
+dotenvy = "0.15.7"

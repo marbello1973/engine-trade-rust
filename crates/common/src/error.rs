@@ -8,16 +8,17 @@ pub enum EngineError {
     InvalidStateTransition,
     InvalidQuantity,
     InvalidPrice,
+    /// A-7: el simulador (o el exchange) rechaza la orden por saldo insuficiente.
+    InsufficientBalance,
     InvalidState,
     Network,
     Storage,
 }
 
-
-impl fmt::Display for EngineError { 
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { 
-        write!(f, "{:?}", self) 
-    } 
+impl fmt::Display for EngineError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{:?}", self)
+    }
 }
 
 impl std::error::Error for EngineError {}

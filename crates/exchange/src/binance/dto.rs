@@ -24,5 +24,3 @@ pub struct BinanceStreamWrapper {
     pub stream: String,
     pub data: BinanceBookTickerPayload,
 }
-
-

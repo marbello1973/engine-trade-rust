@@ -557,6 +557,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "domain"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "models",
+ "rust_decimal",
+ "rust_decimal_macros",
+ "serde",
+]
+
+[[package]]
 name = "dotenvy"
 version = "0.15.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -594,6 +605,7 @@ version = "0.1.0"
 dependencies = [
  "common",
  "config",
+ "domain",
  "exchange",
  "logger",
  "models",
@@ -638,6 +650,7 @@ version = "0.1.0"
 dependencies = [
  "common",
  "config",
+ "domain",
  "futures-util",
  "hex",
  "hmac",
@@ -2545,6 +2558,7 @@ name = "strategy"
 version = "0.1.0"
 dependencies = [
  "common",
+ "domain",
  "models",
  "rust_decimal",
  "rust_decimal_macros",
@@ -2664,6 +2678,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "telegram"
+version = "0.1.0"
+dependencies = [
+ "dotenvy",
+ "reqwest",
+ "serde",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "tempfile"
 version = "3.27.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2696,24 +2721,21 @@ dependencies = [
  "common",
  "config",
  "crossterm",
+ "domain",
  "engine",
  "exchange",
  "futures-util",
  "logger",
- "models",
  "ratatui",
- "reqwest",
  "risk",
  "rust_decimal",
  "rust_decimal_macros",
- "serde",
  "serde_json",
  "storage",
  "strategy",
+ "telegram",
  "tokio",
  "tracing",
- "tracing-appender",
- "tracing-subscriber",
 ]
 
 [[package]]

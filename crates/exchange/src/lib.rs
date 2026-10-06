@@ -4,7 +4,7 @@ pub mod mock;
 
 pub use binance::BinanceClient;
 pub use binance::{
-    client::{BinanceRestClient, OrderSide, OrderType, SymbolFilter},
+    client::{BinanceRestClient, OrderResponse, OrderSide, OrderType, SymbolFilter, TradeFill},
     ws_client::BinanceWebSocketClient,
 };
 pub use exchange::*;

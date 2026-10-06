@@ -1,20 +1,20 @@
 [package]
 name = "engine"
-version = "0.1.0"
-edition = "2024"
+version.workspace = true
+edition.workspace = true
 
 [dependencies]
-common = { path = "../common" }
-models = { path = "../models" }
-strategy = { path = "../strategy" }
-risk = { path = "../risk" }
-exchange = { path = "../exchange" }
-config = { path = "../config" }
-logger = { path = "../logger" }
-storage = { path = "../storage" }
-rust_decimal = { version = "1.43.0", features = ["serde"] }
-rust_decimal_macros = "1.40.0"
-tracing = "0.1"
-tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
-tracing-appender = "0.2"
-
+common = { workspace = true }
+models = { workspace = true }
+domain = { workspace = true }
+strategy = { workspace = true }
+risk = { workspace = true }
+exchange = { workspace = true }
+config = { workspace = true }
+logger = { workspace = true }
+storage = { workspace = true }
+rust_decimal = { workspace = true }
+rust_decimal_macros = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tracing-appender = { workspace = true }

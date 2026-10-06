@@ -1,11 +1,11 @@
 [package]
 name = "risk"
-version = "0.1.0"
-edition = "2024"
+version.workspace = true
+edition.workspace = true
 
 [dependencies]
-common = { path = "../common" }
-models = { path = "../models" }
-strategy = { path = "../strategy" }
-rust_decimal = { version = "1.43.0", features = ["serde"] }
-rust_decimal_macros = "1.40.0"
+common = { workspace = true }
+models = { workspace = true }
+strategy = { workspace = true }
+rust_decimal = { workspace = true }
+rust_decimal_macros = { workspace = true }

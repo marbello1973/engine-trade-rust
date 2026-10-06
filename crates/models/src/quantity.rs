@@ -16,7 +16,7 @@ impl Quantity {
         if value <= Decimal::ZERO {
             return Err(EngineError::InvalidQuantity);
         }
-        
+
         Ok(())
     }
 

@@ -1,0 +1,63 @@
+2026-10-03T01:33:16.144875Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T01:33:16.145053Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T01:33:16.145087Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T01:33:16.162371Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T01:33:16.162433Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T01:33:16.162462Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T01:33:23.739987Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T01:33:23.740038Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T01:33:23.740047Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T01:33:23.740079Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T01:33:23.740074Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T01:33:23.740099Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T01:33:23.748060Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T01:33:23.748110Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T01:33:23.748143Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T01:35:36.050397Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T01:35:36.050456Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T01:35:36.050478Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T01:35:36.059501Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T01:35:36.059555Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T01:35:36.059575Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T02:05:23.260034Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T02:05:23.260084Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T02:05:23.260143Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T02:05:23.271054Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T02:05:23.271071Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T02:05:23.271120Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T02:05:23.271139Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T02:05:23.271120Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T02:05:23.271158Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T02:05:30.298478Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T02:05:30.298534Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T02:05:30.298556Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T02:05:30.308589Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T02:05:30.308655Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T02:05:30.308674Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T02:07:18.941228Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T02:07:18.941283Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T02:07:18.941326Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T02:07:18.951676Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T02:07:18.951734Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T02:07:18.951776Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T02:08:07.073423Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T02:08:07.073472Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T02:08:07.073506Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T02:08:07.084045Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T02:08:07.084096Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T02:08:07.084176Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T02:08:07.719648Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T02:08:07.719697Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T02:08:07.719730Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T02:08:07.729084Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T02:08:07.729082Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T02:08:07.729132Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T02:08:07.729147Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T02:08:07.729134Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T02:08:07.729163Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T02:13:39.986004Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T02:13:39.986054Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T02:13:39.986086Z  INFO engine::engine: Trading Engine iniciado.
+2026-10-03T02:13:39.994728Z  INFO logger::logger: Sistema de logging (tracing) inicalizado correctamente
+2026-10-03T02:13:39.994777Z  INFO storage::storage: Storage e Historial de Auditoría inicializados correctamente history_path="arbitrage_history.jsonl" audit_path="audit_log.jsonl"
+2026-10-03T02:13:39.994852Z  INFO engine::engine: Trading Engine iniciado.
