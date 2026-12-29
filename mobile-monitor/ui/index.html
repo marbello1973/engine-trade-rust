@@ -1,28 +1,72 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{font:18px system-ui;background:#111;color:#eee;padding:48px 20px}b{display:block;font-size:36px;margin-bottom:20px}input{width:5em;font:inherit}</style>
-<h2>Monitor triangular</h2>
-<label>Comisión % <input id="fee" type="number" step="0.001" value="0.1"></label>
-<p>USDT→BTC→ETH→USDT</p><b id="f">—</b>
-<p>USDT→ETH→BTC→USDT</p><b id="r">—</b><small id="s"></small>
-<h2>Mi cuenta</h2>
-<p><input id="k" type="password" placeholder="API key (solo lectura)" style="width:100%"></p>
-<p><input id="sk" type="password" placeholder="Secret" style="width:100%"></p>
-<button id="go" style="font:inherit">Ver saldos</button><pre id="out"></pre>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px system-ui;background:#0b0e11;color:#eaecef;padding:calc(env(safe-area-inset-top) + 40px) 16px 96px}
+h1{font-size:20px;margin:0 0 16px}.card{background:#181a20;border-radius:16px;padding:16px;margin-bottom:12px}
+.big{display:block;font-size:34px;font-weight:700;margin:4px 0}.dim{color:#848e9c;font-size:13px}.up{color:#0ecb81}.down{color:#f6465d}
+input,button{font:inherit;width:100%;padding:14px;border-radius:12px;border:1px solid #2b3139;background:#0b0e11;color:inherit;margin-top:8px}
+button{background:#fcd535;color:#111;border:0;font-weight:700}button:disabled{opacity:.5}
+.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #2b3139}.row div:last-child{text-align:right}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:#181a20}
+nav button{background:none;color:#848e9c}nav button.on{color:#fcd535}[hidden]{display:none!important}
+</style>
+<section id="market">
+<h1>Mercado</h1>
+<div class="card"><span class="dim">USDT → BTC → ETH → USDT</span><b class="big" id="f">—</b></div>
+<div class="card"><span class="dim">USDT → ETH → BTC → USDT</span><b class="big" id="r">—</b></div>
+<div class="card"><label class="dim" for="fee">Comisión por orden (%)</label><input id="fee" type="number" step="0.001" value="0.1">
+<p class="dim">Neto estimado con el mejor precio. No incluye slippage ni profundidad.</p></div>
+<p class="dim" id="s">Conectando…</p>
+</section>
+<section id="account" hidden>
+<h1>Mi cuenta (Spot)</h1>
+<div class="card" id="login"><input id="k" type="password" placeholder="API key de solo lectura" autocomplete="off"><input id="sk" type="password" placeholder="Secret" autocomplete="off"><button id="go">Conectar</button></div>
+<div id="portfolio" hidden><div class="card"><span class="dim">Valor estimado</span><b class="big" id="total"></b><span class="dim" id="when"></span></div>
+<div class="card" id="list"></div><button id="refresh">Actualizar</button><button id="out">Desconectar</button></div>
+<p class="down" id="msg" role="alert"></p>
+</section>
+<nav><button class="on" data-tab="market">Mercado</button><button data-tab="account">Cuenta</button></nav>
 <script>
-go.onclick=async()=>{
-  out.textContent='Consultando…';
-  try{
-    const l=await window.__TAURI__.core.invoke('balances',{key:k.value,secret:sk.value});
-    out.textContent=l.map(([a,f,b])=>`${a}: ${f} (bloqueado ${b})`).join('\n')||'Sin saldos';
-  }catch(err){out.textContent=err}
-};
+const $=id=>document.getElementById(id), call=(c,a)=>window.__TAURI__.core.invoke(c,a);
+const money=v=>v.toLocaleString('es-CO',{maximumFractionDigits:2})+' USDT';
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  for(const t of ['market','account'])$(t).hidden=t!==b.dataset.tab;
+});
 async function tick(){
-  try{
-    const e=await window.__TAURI__.core.invoke('scan',{feePct:Number(fee.value)});
-    for(const [el,v] of [[f,e.forward],[r,e.reverse]]){el.textContent=v.toFixed(4)+' %';el.style.color=v>0?'#4d4':'#f66'}
-    s.textContent='Actualizado '+new Date().toLocaleTimeString();
-  }catch(err){s.textContent='Sin datos nuevos: '+err}
-  setTimeout(tick,2000);
+  if(!document.hidden)try{
+    const e=await call('scan',{feePct:Number($('fee').value)});
+    for(const [id,v] of [['f',e.forward],['r',e.reverse]]){$(id).textContent=v.toFixed(4)+' %';$(id).className='big '+(v>0?'up':'down')}
+    $('s').textContent='Actualizado '+new Date().toLocaleTimeString();
+  }catch(err){
+    for(const id of ['f','r']){$(id).textContent='—';$(id).className='big'}
+    $('s').textContent='Sin conexión: '+err;
+  }
+  setTimeout(tick,3000);
 }
+function line(a,b,c,d){
+  const row=document.createElement('div');row.className='row';
+  for(const [x,y] of [[a,b],[c,d]]){
+    const col=document.createElement('div'),t=document.createElement('div'),u=document.createElement('div');
+    t.textContent=x;u.textContent=y;u.className='dim';col.append(t,u);row.append(col);
+  }
+  return row;
+}
+let session=0;
+async function load(){
+  const mine=++session;
+  $('msg').textContent='';$('go').disabled=$('refresh').disabled=true;
+  try{
+    const l=await call('balances',{key:$('k').value,secret:$('sk').value});
+    if(mine!==session)return;
+    $('total').textContent=money(l.reduce((t,a)=>t+(a.usdt??0),0));
+    const n=l.filter(a=>a.usdt===null).length;
+    $('when').textContent=new Date().toLocaleTimeString()+(n?` · ${n} activo(s) sin precio, no sumados`:'');
+    $('list').replaceChildren(...l.map(a=>line(a.asset,a.locked?`Bloqueado ${a.locked}`:'Disponible',String(+(a.free+a.locked).toFixed(8)),a.usdt===null?'sin precio':money(a.usdt))));
+    $('login').hidden=true;$('portfolio').hidden=false;
+  }catch(err){if(mine===session)$('msg').textContent=String(err)}
+  $('go').disabled=$('refresh').disabled=false;
+}
+$('go').onclick=$('refresh').onclick=load;
+$('out').onclick=()=>{session++;$('k').value=$('sk').value='';$('list').replaceChildren();$('portfolio').hidden=true;$('login').hidden=false;$('refresh').disabled=false};
 tick();
 </script></html>

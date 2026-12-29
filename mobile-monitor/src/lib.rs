@@ -33,9 +33,12 @@ async fn scan(fee_pct: f64) -> Result<Edge, String> {
     })
 }
 
+#[derive(Serialize)]
+struct Asset { asset: String, free: f64, locked: f64, usdt: Option<f64> }
+
 /// Saldos de la cuenta. Rechaza claves que puedan operar o retirar.
 #[tauri::command]
-async fn balances(key: String, secret: String) -> Result<Vec<(String, String, String)>, String> {
+async fn balances(key: String, secret: String) -> Result<Vec<Asset>, String> {
     let perms = signed(&key, &secret, "/sapi/v1/account/apiRestrictions").await?;
     for p in ["enableWithdrawals", "enableSpotAndMarginTrading", "enableInternalTransfer", "enableMargin", "enableFutures"] {
         if perms[p].as_bool() != Some(false) {
@@ -43,11 +46,26 @@ async fn balances(key: String, secret: String) -> Result<Vec<(String, String, St
         }
     }
     let acc = signed(&key, &secret, "/api/v3/account").await?;
-    let text = |v: &Value| v.as_str().unwrap_or("0").to_string();
-    Ok(acc["balances"].as_array().ok_or("respuesta sin saldos")?.iter()
-        .map(|b| (text(&b["asset"]), text(&b["free"]), text(&b["locked"])))
-        .filter(|(_, f, l)| f.parse::<f64>().unwrap_or(0.0) + l.parse::<f64>().unwrap_or(0.0) > 0.0)
-        .collect())
+    let prices: Value = reqwest::Client::builder().timeout(Duration::from_secs(10)).build().map_err(|e| e.to_string())?
+        .get("https://api.binance.com/api/v3/ticker/price").send().await.and_then(|r| r.error_for_status())
+        .map_err(|e| e.to_string())?.json().await.map_err(|e| e.to_string())?;
+    let price = |asset: &str| -> Option<f64> {
+        if asset == "USDT" { return Some(1.0); }
+        let symbol = format!("{asset}USDT");
+        prices.as_array()?.iter().find(|p| p["symbol"] == symbol.as_str())?["price"].as_str()?.parse().ok()
+    };
+    let num = |v: &Value| v.as_str().and_then(|x| x.parse::<f64>().ok()).ok_or("saldo ilegible");
+    let mut list = Vec::new();
+    for b in acc["balances"].as_array().ok_or("respuesta sin saldos")? {
+        let (free, locked) = (num(&b["free"])?, num(&b["locked"])?);
+        if free + locked > 0.0 {
+            let asset = b["asset"].as_str().ok_or("activo sin nombre")?.to_string();
+            let usdt = price(&asset).map(|p| p * (free + locked));
+            list.push(Asset { asset, free, locked, usdt });
+        }
+    }
+    list.sort_by(|a, b| b.usdt.unwrap_or(-1.0).total_cmp(&a.usdt.unwrap_or(-1.0)));
+    Ok(list)
 }
 
 async fn signed(key: &str, secret: &str, path: &str) -> Result<Value, String> {
