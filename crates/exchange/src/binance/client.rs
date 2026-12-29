@@ -3,6 +3,7 @@ use reqwest::Client as HttpClient;
 use serde::{Deserialize, Serialize};
 use sha2::Sha256;
 use std::error::Error;
+use std::time::Duration;
 
 // Tipos unificados: los define el dominio/modelos y aquí solo se re-exportan
 // para mantener la API pública `exchange::{OrderSide, OrderType, SymbolFilter}`.
@@ -202,7 +203,7 @@ impl BinanceRestClient {
             api_key,
             secret_key,
             base_url,
-            http_client: HttpClient::new(),
+            http_client: HttpClient::builder().timeout(Duration::from_secs(10)).build().expect("cliente HTTP"),
         }
     }
 
@@ -285,6 +286,11 @@ impl BinanceRestClient {
             quantity,
             timestamp
         );
+        let client_id = format!(
+            "etr{}",
+            std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_nanos()
+        );
+        query.push_str(&format!("&newClientOrderId={client_id}"));
 
         if let OrderType::Limit = order_type {
             if let Some(p) = price {
@@ -300,20 +306,47 @@ impl BinanceRestClient {
             self.base_url, query, signature
         );
 
-        let response = self
+        let sent = self
             .http_client
             .post(&url)
             .header("X-MBX-APIKEY", &self.api_key)
             .send()
-            .await?;
+            .await;
 
-        if !response.status().is_success() {
-            let err_body = response.text().await?;
-            return Err(format!("Binance API Error (Order): {}", err_body).into());
+        // Un rechazo 4xx es definitivo. Un fallo de red, un 5xx o una respuesta
+        // ilegible NO dicen si la orden entró: se consulta por su ID, sin reenviar.
+        let cause = match sent {
+            Ok(r) if r.status().is_success() => match r.json::<OrderResponse>().await {
+                Ok(order) => return Ok(order),
+                Err(e) => e.without_url().to_string(),
+            },
+            Ok(r) if r.status().is_client_error() && r.status().as_u16() != 408 => {
+                return Err(format!("Binance API Error (Order): {}", r.text().await?).into());
+            }
+            Ok(r) => format!("HTTP {}", r.status()),
+            Err(e) => e.without_url().to_string(),
+        };
+
+        for _ in 0..4 {
+            tokio::time::sleep(Duration::from_millis(750)).await;
+            if let Ok(order) = self.get_order_by_client_id(&symbol_upper, &client_id).await {
+                return Ok(order);
+            }
         }
+        Err(format!("ESTADO DESCONOCIDO de la orden {client_id} ({cause}): revisa Binance antes de operar").into())
+    }
 
-        let order_resp: OrderResponse = response.json().await?;
-        Ok(order_resp)
+    async fn get_order_by_client_id(
+        &self,
+        symbol: &str,
+        client_id: &str,
+    ) -> Result<OrderResponse, Box<dyn Error + Send + Sync>> {
+        let timestamp = Self::get_timestamp_ms()?;
+        let query = format!("symbol={symbol}&origClientOrderId={client_id}&timestamp={timestamp}&recvWindow=5000");
+        let signature = self.sign_query(&query)?;
+        let url = format!("{}/api/v3/order?{query}&signature={signature}", self.base_url);
+        let response = self.http_client.get(&url).header("X-MBX-APIKEY", &self.api_key).send().await?;
+        Ok(response.error_for_status()?.json().await?)
     }
 
     /// PASO 2 — Consulta el estado final de una orden enviada

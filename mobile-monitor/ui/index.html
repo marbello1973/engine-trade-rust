@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:18px system-ui;background:#111;color:#eee;padding:48px 20px}b{display:block;font-size:36px;margin-bottom:20px}input{width:5em;font:inherit}</style>
+<h2>Monitor triangular</h2>
+<label>Comisión % <input id="fee" type="number" step="0.001" value="0.1"></label>
+<p>USDT→BTC→ETH→USDT</p><b id="f">—</b>
+<p>USDT→ETH→BTC→USDT</p><b id="r">—</b><small id="s"></small>
+<h2>Mi cuenta</h2>
+<p><input id="k" type="password" placeholder="API key (solo lectura)" style="width:100%"></p>
+<p><input id="sk" type="password" placeholder="Secret" style="width:100%"></p>
+<button id="go" style="font:inherit">Ver saldos</button><pre id="out"></pre>
+<script>
+go.onclick=async()=>{
+  out.textContent='Consultando…';
+  try{
+    const l=await window.__TAURI__.core.invoke('balances',{key:k.value,secret:sk.value});
+    out.textContent=l.map(([a,f,b])=>`${a}: ${f} (bloqueado ${b})`).join('\n')||'Sin saldos';
+  }catch(err){out.textContent=err}
+};
+async function tick(){
+  try{
+    const e=await window.__TAURI__.core.invoke('scan',{feePct:Number(fee.value)});
+    for(const [el,v] of [[f,e.forward],[r,e.reverse]]){el.textContent=v.toFixed(4)+' %';el.style.color=v>0?'#4d4':'#f66'}
+    s.textContent='Actualizado '+new Date().toLocaleTimeString();
+  }catch(err){s.textContent='Sin datos nuevos: '+err}
+  setTimeout(tick,2000);
+}
+tick();
+</script></html>

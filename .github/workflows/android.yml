@@ -1,0 +1,20 @@
+name: APK monitor
+on:
+  workflow_dispatch:
+  push:
+    paths: ["mobile-monitor/**"]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mobile-monitor } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: aarch64-linux-android }
+      - run: cargo install tauri-cli --version "^2" --locked
+      - run: cargo tauri icon icon.png
+      - run: export NDK_HOME="$ANDROID_NDK_LATEST_HOME" && cargo tauri android init && cargo tauri android build --debug --apk --target aarch64
+      - uses: actions/upload-artifact@v4
+        with: { name: monitor-apk, path: "mobile-monitor/gen/android/app/build/outputs/apk/**/*.apk" }
